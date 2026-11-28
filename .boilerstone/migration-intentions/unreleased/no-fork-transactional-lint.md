@@ -4,15 +4,15 @@ domain: api
 classification: migration
 ---
 
-# Block em.fork() and em.transactional() in the API with the linter
+# Warn on em.fork() and em.transactional() in the API with the linter
 
 ## Goal
 
-`.oxlintrc.json` blocks `em.fork()` and `em.transactional()` in `apps/api/src`, except in specs and `src/test`. `references/backend.mdx` says to use `@Transactional()` instead.
+`.oxlintrc.json` warns on `em.fork()` and `em.transactional()` in `apps/api/src`, except in specs and `src/test`. `references/backend.mdx` says to use `@Transactional()` instead.
 
 ## Why
 
-The rule "use `@Transactional()`" was only in the docs, and an agent still wrote `this.em.fork().persist(...).flush()` in services. A request already has its own `EntityManager`, so the fork is not needed. The linter tells the agent at the moment it writes the code.
+The rule "use `@Transactional()`" was only in the docs, and an agent still wrote `this.em.fork().persist(...).flush()` in services. A request already has its own `EntityManager`, so the fork is usually not needed. The linter tells the agent at the moment it writes the code. It is a warning, not an error: a fork can still be justified.
 
 ## Applies When
 
@@ -31,10 +31,10 @@ The rule "use `@Transactional()`" was only in the docs, and an agent still wrote
 2. **Spec exclusion missing** — signal: no override that turns the rule `off` for `apps/api/src/**/*spec.ts` and `apps/api/src/test/**`.
    Add it after the rule override, as in the staged `.oxlintrc.json`.
    Done when: `grep -c 'e2e-spec.ts' .oxlintrc.json` is at least 1.
-3. **Existing calls** — signal: `pnpm lint` reports `no-restricted-properties` in a service.
-   Propose the fix to a human, one call at a time. Replace `em.transactional()` with `@Transactional()`. Remove a useless `em.fork()`. For a real use outside a request, add a comment that says why, then `// oxlint-disable-next-line eslint/no-restricted-properties`.
-   Done when: `pnpm lint` has no `no-restricted-properties` error.
-4. **Docs** — signal: `references/backend.mdx` does not say "do not call `em.fork()` or `em.transactional()` by hand".
+3. **Existing calls** — signal: `pnpm lint` warns with `no-restricted-properties` in a service.
+   Propose the fix to a human, one call at a time. Replace `em.transactional()` with `@Transactional()`. Remove a useless `em.fork()`. For a justified fork, such as one outside a request, add a comment that says why, then `// oxlint-disable-next-line eslint/no-restricted-properties`.
+   Done when: `pnpm lint` shows no `no-restricted-properties` warning.
+4. **Docs** — signal: `references/backend.mdx` does not say "avoid calling `em.fork()` or `em.transactional()` by hand".
    Add the one bullet from the staged `references/backend.mdx` if the project keeps these docs.
    Done when: the bullet is present.
 

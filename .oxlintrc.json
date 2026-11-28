@@ -39,14 +39,14 @@
       "files": ["apps/api/src/**/*.ts"],
       "rules": {
         "eslint/no-restricted-properties": [
-          "error",
+          "warn",
           {
             "property": "fork",
-            "message": "Do not call em.fork() in the API: a request already has its own EntityManager. Use @Transactional() for several writes. Outside a request, comment why, then // oxlint-disable-next-line. See references/backend.mdx, Queries."
+            "message": "Avoid em.fork() in the API: a request already has its own EntityManager. Use @Transactional() for several writes. If the fork is justified, comment why, then // oxlint-disable-next-line. See references/backend.mdx, Queries."
           },
           {
             "property": "transactional",
-            "message": "Do not call em.transactional() by hand: decorate the method with @Transactional(). See references/backend.mdx, Queries."
+            "message": "Avoid em.transactional() by hand: decorate the method with @Transactional(). See references/backend.mdx, Queries."
           }
         ]
       }

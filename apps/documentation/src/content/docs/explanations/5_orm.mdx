@@ -59,7 +59,7 @@ We use Mikro in a very basic way, it's up to you to read the [official documenta
 Some important concepts to know:
 
 - MikroORM use the concept of "[Unit of Work](https://mikro-orm.io/docs/unit-of-work)" and "[Identity Map](https://mikro-orm.io/docs/identity-map)". Those concepts are really key, so ensure you understand them well.
-- Linked to those concepts, avoid `em.fork()`, which creates a new Context. The linter blocks it in the API (see [Backend](/lonestone-boilerplate/references/backend))
+- Linked to those concepts, avoid `em.fork()`, which creates a new Context. The linter warns on it in the API (see [Backend](/lonestone-boilerplate/references/backend))
 - MikroORM NestJS module automatically creates a new Context for each request, you don't need to do anything special to get it. But if you want to use some functions outside of a request — for example in a CRON job — you will need to create a new Context manually (or use the `EnsureRequestContext` decorator).
 - Deprecated methods removed in v7: use `em.persist(entity)` + `await em.flush()` instead of `em.persistAndFlush(entity)`, `em.remove(entity)` + `await em.flush()` instead of `em.removeAndFlush(entity)`, and `orm.schema.refresh()` instead of `orm.schema.refreshDatabase()`. Decorators are now imported from `@mikro-orm/decorators/legacy` instead of `@mikro-orm/core`.
 
