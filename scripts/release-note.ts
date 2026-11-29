@@ -143,7 +143,8 @@ function main(): void {
   if (noteArg === undefined || positionals.length > 1) {
     throw new UserError(`Give the path of the note file. Run "pnpm release:note --help".`)
   }
-  const noteFile = resolve(noteArg)
+  // pnpm runs scripts from the repo root; INIT_CWD is the folder the person typed it in.
+  const noteFile = resolve(process.env.INIT_CWD ?? process.cwd(), noteArg)
   if (!existsSync(noteFile) || !statSync(noteFile).isFile()) {
     throw new UserError(`${noteFile} is not a file.`)
   }
