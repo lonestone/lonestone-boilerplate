@@ -24,8 +24,8 @@ does the rest:
   6. Removes the temporary worktree, even when a step failed.
 
 Run it last, just before the human merges the Release PR. release-please force-pushes
-the branch whenever main moves, which drops this commit. Run the script again then.
-It also renames the note when the version moved.
+the branch whenever main moves, which drops this commit. Run the script again then. The
+branch is rebuilt on a new version too, so the note is added again under the new name.
 
 Needs: git, pnpm, and gh logged in (gh auth login) with write access to the repo.
 Only the Release PR branch is touched. Nothing is merged and nothing is tagged.
@@ -74,7 +74,7 @@ function getMainRoot(): string {
   return dirname(run('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], '.'))
 }
 
-function findReleasePr(root: string, only: number | undefined): ReleasePr {
+function findReleasePr(root: string, prNumber: number | undefined): ReleasePr {
   try {
     execFileSync('gh', ['auth', 'status'], { cwd: root, stdio: 'ignore' })
   } catch (error) {
@@ -103,10 +103,10 @@ function findReleasePr(root: string, only: number | undefined): ReleasePr {
       'No open Release PR (label "autorelease: pending"). release-please opens it after a releasable commit lands on main. Merge the pull requests of the batch first.',
     )
   }
-  if (only !== undefined) {
-    const found = prs.find((pr) => pr.number === only)
+  if (prNumber !== undefined) {
+    const found = prs.find((pr) => pr.number === prNumber)
     if (found === undefined) {
-      throw new UserError(`Pull request #${only} is not an open Release PR.`)
+      throw new UserError(`Pull request #${prNumber} is not an open Release PR.`)
     }
     return found
   }
@@ -119,8 +119,7 @@ function findReleasePr(root: string, only: number | undefined): ReleasePr {
 
 function readVersion(manifestText: string, branch: string): string {
   const manifest = JSON.parse(manifestText) as Record<string, string>
-  const versions = Object.values(manifest)
-  const version = manifest['.'] ?? (versions.length === 1 ? versions[0] : undefined)
+  const version = manifest['.']
   if (version === undefined || !SEMVER.test(version)) {
     throw new UserError(
       `Could not read one version from ${MANIFEST} on ${branch}. This script supports a single package at the root.`,
@@ -151,13 +150,13 @@ function main(): void {
   if (readFileSync(noteFile, 'utf8').trim() === '') {
     throw new UserError(`${noteFile} is empty. Write the note first.`)
   }
-  const only = values.pr === undefined ? undefined : Number(values.pr)
-  if (only !== undefined && !Number.isInteger(only)) {
+  const prNumber = values.pr === undefined ? undefined : Number(values.pr)
+  if (prNumber !== undefined && !Number.isInteger(prNumber)) {
     throw new UserError(`--pr takes a number, got "${values.pr}".`)
   }
 
   const root = getMainRoot()
-  const pr = findReleasePr(root, only)
+  const pr = findReleasePr(root, prNumber)
   console.log(`Release PR #${pr.number}: ${pr.url}`)
 
   run('git', ['fetch', '--quiet', 'origin', `refs/heads/${pr.headRefName}`], root)
@@ -167,8 +166,8 @@ function main(): void {
   console.log(`Version on the Release PR: ${version}. The note goes to ${notePath}.`)
 
   const workdir = join(root, '.worktrees', `release-note-${Date.now()}`)
-  run('git', ['worktree', 'add', '--detach', workdir, head], root)
   try {
+    run('git', ['worktree', 'add', '--detach', workdir, head], root)
     console.log(
       'Installing dependencies in the temporary worktree (this installs the git hooks)...',
     )
@@ -188,7 +187,7 @@ function main(): void {
       return
     }
 
-    const scope = SCOPES.includes('ci' as never) ? 'ci' : SCOPES[0]
+    const scope = (SCOPES as readonly string[]).includes('ci') ? 'ci' : SCOPES[0]
     runVisible(
       'git',
       ['commit', '-m', `docs(${scope}): add the release note for v${version}`],

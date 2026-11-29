@@ -168,7 +168,7 @@ The check only looks at the Release PR HEAD. You can draft the story early, on a
 
 ### Put the note on the Release PR
 
-Write the text of the note in a file outside the repository, then run this from the repository root:
+The agent that drafts the note should only write its text, because building a worktree of the bot branch, installing the hooks and pushing by hand is slow and easy to get wrong. Write the text in a file outside the repository, then run this from the repository root:
 
 ```bash
 pnpm release:note path/to/note.mdx
@@ -176,7 +176,7 @@ pnpm release:note path/to/note.mdx
 
 The script finds the open Release PR with `gh`. It names the file `releases/vX.Y.Z.mdx` from the version in `.release-please-manifest.json` on that branch, so you never pick a version by hand. It commits the file and pushes it to the Release PR branch, in a temporary worktree that it removes at the end. The git hooks run on the commit and on the push. Never skip them: a refused hook is a problem to fix. It needs `gh` logged in with write access to the repository.
 
-Run it last, just before you merge the Release PR. If release-please moved the branch since, or the version changed, run it again with the same text file: it adds the note again, under the new name. If it fails, its message says what is missing: no open Release PR, no `gh`, a hook that refused.
+Run it last, just before you merge the Release PR. release-please rebuilds the branch when `main` moves or the version changes, and that drops the note commit. Run the script again with the same text file: it adds the note under the current version. If it fails, its message says what is missing: no open Release PR, no `gh`, a hook that refused.
 
 ## Feature flags
 

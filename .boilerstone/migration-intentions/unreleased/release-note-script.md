@@ -12,7 +12,7 @@ The project has a `pnpm release:note <file>` command that commits a release note
 
 ## Why
 
-The `project-release` skill said what to write in the release note, but not how to put the file on the branch that release-please owns. Each time, the agent built a worktree of the bot branch, installed what the hooks need, committed and pushed. It spent 60 000 to 110 000 tokens on it, and sometimes tried to push without the hooks.
+The `project-release` skill said what to write in the release note, but not how to put the file on the branch that release-please owns. Each time, the agent built a worktree of the bot branch, installed what the hooks need, committed and pushed. That cost many tokens each time, and the agent sometimes tried to push without the hooks.
 
 The script does those steps the same way every time. The agent writes only the text. The hooks always run, and the push is never forced.
 
