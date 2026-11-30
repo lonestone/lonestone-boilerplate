@@ -26,6 +26,10 @@ This repository squash-merges every pull request. GitHub is configured so the sq
 
 That makes the title and description the future history. Reviewers: read them as the `git log` entry that will land, and request wording changes the same way you request code changes.
 
+### Stacked pull requests
+
+Merge into `main` quickly. `main` does not have to stay stable: releases do, and CI tells us when something breaks. When a pull request is built on another one, wait until the lower one has landed. Then bring `main` in with `git merge origin/main` and target `main`. Never rebase or force-push a branch that another agent or person may use, because the squash rewrote the lower pull request's commits.
+
 ### Title
 
 The title becomes the squash subject. Write it as `type(scope): description`, with a scope from `commitlint.config.ts`. Keep it accurate from the first draft. CI lints it on every update, including drafts.
