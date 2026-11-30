@@ -20,7 +20,7 @@ A short written protocol in the skill is enough. It needs no script. The hooks a
 
 - The project versions with release-please (`release-please-config.json` exists).
 - `.claude/skills/project-release/SKILL.md` exists.
-- The root `package.json` has the `worktree:create` and `worktree:remove` commands.
+- The root `package.json` has the `worktree:create` and `worktree:remove` commands (the skill uses them when work is in progress in the clone).
 
 ## Do Not Apply When
 
