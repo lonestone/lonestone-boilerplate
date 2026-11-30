@@ -18,7 +18,7 @@ A rule is written in one place: a file in `apps/documentation/src/content/docs/r
 - General, always: `references/general.mdx`
 - Backend, when working on `apps/api`: `references/backend.mdx`
 - Frontend, when working on `apps/web-spa` or `apps/web-ssr`: `references/frontend.mdx`
-- Documentation, when writing docs: `references/0_documentation.mdx`
+- Documentation, whenever you write any doc, a README included: `references/0_documentation.mdx`. READMEs stay short and point to the documentation app. Docs never go in a `docs/` folder.
 - Commits and pull requests: `CONTRIBUTING.md`
 - Anything else the README cites that fits your task
 
