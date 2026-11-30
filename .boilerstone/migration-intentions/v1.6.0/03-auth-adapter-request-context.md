@@ -1,5 +1,5 @@
 ---
-id: unreleased/auth-adapter-request-context
+id: v1.6.0/auth-adapter-request-context
 domain: auth
 classification: migration
 ---
@@ -66,4 +66,4 @@ The decorator only applies to class members, so the adapter operations move off 
 
 ## Record Result
 
-Run `pnpm boilerplate upgrade record --id unreleased/auth-adapter-request-context --applied` after validation passes, or record it as skipped with a reason. The id stays `unreleased/…` until the boilerplate release promotes it.
+Run `pnpm boilerplate upgrade record --id v1.6.0/auth-adapter-request-context --applied` after validation passes, or record it as skipped with a reason.

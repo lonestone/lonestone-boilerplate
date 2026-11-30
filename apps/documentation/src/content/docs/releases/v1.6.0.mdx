@@ -1,0 +1,27 @@
+---
+title: 1.6.0
+description: The API tests run several times faster, agents get clearer rules on what to test and where rules live, the auth adapter works outside HTTP requests, and skills live in one folder only
+---
+
+This release exists for three reasons. The API tests were slow. Agents wrote too many tests and kept their rules in too many places. And two small bugs bit real projects: the auth adapter failed outside an HTTP request, and every release sent false failure mails.
+
+The API tests are the biggest change. The test Postgres now runs without durability and keeps its data in memory. The schema is built once per run, in a template database. Each test worker copies that template once, and empties it before each end-to-end test. The end-to-end files keep their modules loaded from one file to the next. On a real Lonestone project, the two changes together took the end-to-end suite from 55 s to 19 s. A new command, `pnpm test:changed`, runs only the tests a branch can affect. Agents use it while they work and run the full suite once before the pull request.
+
+The agent rules changed too. The testing guide now opens with a firm rule: test the routes end to end, and unit test only complex logic. A rule for agents is written once, in `apps/documentation/src/content/docs/references/`. `AGENTS.md` and the Cursor rule only point to it. The documentation rules say that a doc explains how things work and never retells the code, that a README stays short, and that docs never go in a `docs/` folder. A short cognitive load rule joins the general guidelines. The linter now warns on `em.fork()` and `em.transactional()` in the API, because agents kept writing them where `@Transactional()` fits.
+
+The auth adapter now works when no HTTP request is running, for example in a WebSocket gateway, a scheduled task or a queue worker. Before, every query there threw a MikroORM global context error.
+
+Skills now live in `.claude/skills/` only. Cursor reads them from there, so the `.cursor/skills/` copies were useless and had started to drift. The `project-release` skill also gained the exact steps to put the release note on the Release PR. The release workflow now deletes the held runs of the release bot, so a release no longer sends one false failure mail per workflow.
+
+The generated list of changes is in [`CHANGELOG.md`](https://github.com/lonestone/lonestone-boilerplate/blob/main/CHANGELOG.md). The reasons behind each change are in the body of its squash commit.
+
+## What this means for consumer projects
+
+- **Apply `api-tests-template-database` before `api-tests-changed-and-worker-database`.** The second one builds on the first. Both change `test-db.helper.ts`, so a project with its own test helpers adapts them, and runs the e2e tests twice in a row after the second one. A project with entities that use numeric keys from a sequence should read the second intention before it starts. Emptying a table does not reset its sequence.
+- **`api-tests-changed-and-worker-database` sets `isolate: false` on the e2e project.** Check that no e2e file uses `vi.mock`, fake timers, or changes `process.env` without restoring it.
+- **`auth-adapter-request-context` changes the shape of `auth-db.adapter.ts`.** The operations move from an object literal to a class with `@EnsureRequestContext()`. A project that already ships its own adapter should adapt it by hand. A project that raised `allowGlobalContext` on purpose can record it as skipped.
+- **`no-fork-transactional-lint` adds warnings, not errors.** After you apply it, `pnpm lint` may flag existing `em.fork()` and `em.transactional()` calls. Fix them one by one, or add a comment that says why the fork is needed.
+- **`one-source-per-agent-rule` comes before `readme-rule-in-agents-md`.** The second one is a single line in `AGENTS.md`. Both rewrite the agent instructions: a project with Cursor rules or an `AGENTS.md` of its own keeps the rules it wrote.
+- **`remove-cursor-skills` deletes `.cursor/skills/`.** If the two copies of a skill differ, read both first and move any change that only the Cursor copy has. A skill that exists only in `.cursor/skills/` moves to `.claude/skills/`. It is never deleted. The CLI's `onboard` command no longer fetches `.cursor/skills/` either.
+- **The guide intentions copy rules into the project docs.** `api-testing-rule`, `writing-rules` and `release-note-skill` touch documentation and skills, not application code.
+- **`clean-release-bot-runs` only matters to a project where release-please pushes with `GITHUB_TOKEN`.** A project that uses a personal access token or a GitHub App token skips it.

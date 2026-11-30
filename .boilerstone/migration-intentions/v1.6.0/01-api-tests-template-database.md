@@ -1,5 +1,5 @@
 ---
-id: unreleased/api-tests-template-database
+id: v1.6.0/api-tests-template-database
 domain: api
 classification: migration
 ---
@@ -36,10 +36,10 @@ What a test sees does not change: each test still gets its own empty database wi
    Add the `.withTmpFs(...)` and `.withCommand([...])` calls from the staged `test.global-setup.ts` to the container. Keep the project's image tag and its other container options.
    Done when: `rg "fsync=off" apps/api/src/test/setup/test.global-setup.ts` matches and the e2e tests pass.
 2. **Template database** — signal: `rg "createTemplateDatabase" apps/api/src/test` finds nothing.
-   Copy `TEMPLATE_DB_NAME`, `createTemplateDatabase` and the new `createTestOrm` from the staged `test-db.helper.ts`. In the global setup, call `createTemplateDatabase` after the environment variables are set, through a dynamic `import()`, as the staged file does. If the project's `createTestOrm` runs migrations instead of `schema.refresh()`, build the template the same way the project built each test database.
+   Copy `TEMPLATE_DB_NAME`, `runOnServer` and `createTemplateDatabase` from the staged `test-db.helper.ts`. Then make `createTestOrm` create one database per test with `CREATE DATABASE "<name>" TEMPLATE "<TEMPLATE_DB_NAME>"`. The staged `createTestOrm` is the per-worker version of the next intention, `api-tests-changed-and-worker-database`: do not copy it here. In the global setup, call `createTemplateDatabase` after the environment variables are set, through a dynamic `import()`, as the staged file does. If the project's `createTestOrm` runs migrations instead of `schema.refresh()`, build the template the same way the project built each test database.
    Done when: `rg "TEMPLATE" apps/api/src/test/helpers/test-db.helper.ts` matches and the e2e tests pass.
 3. **Test databases dropped** — signal: `rg "DROP DATABASE" apps/api/src/test/helpers/test-db.helper.ts` finds nothing.
-   Copy `cleanupTestOrm`, `runOnServer` and the `testDatabases` map from the staged `test-db.helper.ts`. Check that the project's e2e `afterEach` calls `cleanupTestOrm`.
+   Keep each test's database name, and in `cleanupTestOrm` close the ORM then run `DROP DATABASE IF EXISTS "<name>"` through `runOnServer`. The staged file no longer drops databases (the next intention keeps one per worker), so write this part by hand. Check that the project's e2e `afterEach` calls `cleanupTestOrm`.
    Done when: `rg "DROP DATABASE" apps/api/src/test/helpers/test-db.helper.ts` matches and the e2e tests pass.
 4. **Test docs** — signal: `rg "test_template" apps/api/src/test/README.md` finds nothing.
    Bring the README and the helper comments in line with the staged files. Keep the project's own sections.
@@ -65,4 +65,4 @@ What a test sees does not change: each test still gets its own empty database wi
 
 ## Record Result
 
-Run `pnpm boilerplate upgrade record --id unreleased/api-tests-template-database --applied` after validation passes, or record it as skipped with a reason. The id stays `unreleased/…` until the boilerplate release promotes it.
+Run `pnpm boilerplate upgrade record --id v1.6.0/api-tests-template-database --applied` after validation passes, or record it as skipped with a reason.

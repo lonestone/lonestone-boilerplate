@@ -1,5 +1,5 @@
 ---
-id: unreleased/writing-rules
+id: v1.6.0/writing-rules
 domain: tooling
 classification: migration
 ---

@@ -1,5 +1,5 @@
 ---
-id: unreleased/api-testing-rule
+id: v1.6.0/api-testing-rule
 domain: docs
 classification: migration
 ---

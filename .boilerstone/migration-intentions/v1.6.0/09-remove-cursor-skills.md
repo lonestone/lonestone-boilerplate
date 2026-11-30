@@ -1,5 +1,5 @@
 ---
-id: unreleased/remove-cursor-skills
+id: v1.6.0/remove-cursor-skills
 domain: tooling
 classification: migration
 ---

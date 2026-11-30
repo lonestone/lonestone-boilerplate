@@ -1,5 +1,5 @@
 ---
-id: unreleased/release-note-skill
+id: v1.6.0/release-note-skill
 domain: tooling
 classification: migration
 ---
