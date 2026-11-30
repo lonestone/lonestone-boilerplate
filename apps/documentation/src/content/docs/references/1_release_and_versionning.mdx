@@ -166,6 +166,8 @@ Release notes are **optional by default**: the CI check on the Release PR passes
 
 The check only looks at the Release PR HEAD. You can draft the story early, on a regular PR into `main`, while the work is fresh. But the version in the filename moves with every merge, so check it and rename the file just before you merge the Release PR; do not rewrite the story. See [Ship in batches](#ship-in-batches).
 
+To put the note on the Release PR branch, which release-please owns, an agent follows the steps in its `project-release` skill ("Put the note on the Release PR"). By hand, follow the same steps.
+
 ## Feature flags
 
 Sometimes two merged changes must not ship together. Prefer a feature flag over holding back a merge — see [Feature flags](/lonestone-boilerplate/guides/feature-flags). For the rare cases where cherry-picking is the only option, the escape hatch is documented in the [release maintainer runbook](https://github.com/lonestone/lonestone-boilerplate/blob/main/.boilerstone/docs/release-maintainer-runbook.md#selective-shipping-d12).
