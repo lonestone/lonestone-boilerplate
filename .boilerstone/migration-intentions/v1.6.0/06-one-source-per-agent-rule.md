@@ -1,5 +1,5 @@
 ---
-id: unreleased/one-source-per-agent-rule
+id: v1.6.0/one-source-per-agent-rule
 domain: tooling
 classification: migration
 ---

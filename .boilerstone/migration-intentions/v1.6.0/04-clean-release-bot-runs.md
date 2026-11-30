@@ -1,5 +1,5 @@
 ---
-id: unreleased/clean-release-bot-runs
+id: v1.6.0/clean-release-bot-runs
 domain: ci
 classification: migration
 ---
@@ -42,7 +42,7 @@ release-please pushes the Release PR with `GITHUB_TOKEN`. GitHub holds the `pull
 
 ## Reference Paths
 
-- `.github/workflows/release-please.yml` — **adapt** (keep the project's own jobs and runner labels)
+- `.github/workflows/release-please.yml` — **adapt**
 
 ## Validation
 

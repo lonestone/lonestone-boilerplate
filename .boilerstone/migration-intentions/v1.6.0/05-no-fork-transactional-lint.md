@@ -1,5 +1,5 @@
 ---
-id: unreleased/no-fork-transactional-lint
+id: v1.6.0/no-fork-transactional-lint
 domain: api
 classification: migration
 ---
@@ -46,10 +46,11 @@ The rule "use `@Transactional()`" was only in the docs, and an agent still wrote
 
 ## Reference Paths
 
-- `.oxlintrc.json` — **adapt** (keep the project's own rules, paths and overrides)
+- `.oxlintrc.json` — **adapt**
 - `apps/documentation/src/content/docs/references/backend.mdx` — **adapt**
 - `apps/documentation/src/content/docs/explanations/3_linter.mdx` — **adapt**
-- `apps/documentation/src/content/docs/core-features/3_filestorage.mdx` and `explanations/5_orm.mdx` — **adapt** (wording only)
+- `apps/documentation/src/content/docs/core-features/3_filestorage.mdx` — **adapt**
+- `apps/documentation/src/content/docs/explanations/5_orm.mdx` — **adapt**
 
 ## Validation
 

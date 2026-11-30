@@ -1,9 +1,9 @@
 ---
-id: unreleased/api-tests-changed-and-worker-database
+id: v1.6.0/api-tests-changed-and-worker-database
 domain: api
 classification: migration
 requires:
-  - unreleased/api-tests-template-database
+  - v1.6.0/api-tests-template-database
 ---
 
 # Run only the affected tests while working, and reuse one test database per worker
@@ -24,7 +24,7 @@ What a test sees does not change: each e2e test starts from empty tables, with i
 
 ## Applies When
 
-- `createTestOrm` in `apps/api/src/test/helpers/test-db.helper.ts` copies `TEMPLATE_DB_NAME` (intention `unreleased/api-tests-template-database` applied).
+- `createTestOrm` in `apps/api/src/test/helpers/test-db.helper.ts` copies `TEMPLATE_DB_NAME` (intention `v1.6.0/api-tests-template-database` applied).
 - The API tests run with Vitest.
 
 ## Do Not Apply When
@@ -74,4 +74,4 @@ What a test sees does not change: each e2e test starts from empty tables, with i
 
 ## Record Result
 
-Run `pnpm boilerplate upgrade record --id unreleased/api-tests-changed-and-worker-database --applied` after validation passes, or record it as skipped with a reason. The id stays `unreleased/…` until the boilerplate release promotes it.
+Run `pnpm boilerplate upgrade record --id v1.6.0/api-tests-changed-and-worker-database --applied` after validation passes, or record it as skipped with a reason.

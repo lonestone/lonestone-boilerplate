@@ -1,10 +1,10 @@
 ---
-id: unreleased/readme-rule-in-agents-md
+id: v1.6.0/readme-rule-in-agents-md
 domain: tooling
 classification: migration
 pr: 240
 requires:
-  - unreleased/one-source-per-agent-rule
+  - v1.6.0/one-source-per-agent-rule
 ---
 
 # Name the short-README rule in AGENTS.md
