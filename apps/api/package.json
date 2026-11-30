@@ -24,7 +24,7 @@
     "test": "cross-env NODE_ENV=test vitest run --config=vitest.config.ts",
     "test:changed": "cross-env NODE_ENV=test vitest run --config=vitest.config.ts --changed origin/main",
     "test:watch": "cross-env NODE_ENV=test vitest --config=vitest.config.ts --watch",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "pnpm -w exec tsc --noEmit -p apps/api/tsconfig.json"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^3.0.105",
@@ -99,7 +99,7 @@
     "test": "^3.3.0",
     "testcontainers": "^11.14.0",
     "ts-node": "^10.9.2",
-    "typescript": "catalog:build",
+    "typescript": "^6.0.3",
     "unplugin-swc": "^1.5.10",
     "vitest": "^4.1.10"
   },
