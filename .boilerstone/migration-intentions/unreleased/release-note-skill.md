@@ -45,6 +45,7 @@ A short written protocol in the skill is enough. It needs no script. The hooks a
 ## Validation
 
 - `pnpm fmt:check` passes.
+- `rg "Put the note on the Release PR" .claude/skills/project-release/SKILL.md` finds the section and the pointer in step 4.
 
 ## Record Result
 

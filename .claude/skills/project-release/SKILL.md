@@ -28,17 +28,17 @@ In the boilerplate repository (see "Producer or consumer" in `.boilerstone/READM
 
 ## Put the note on the Release PR
 
-release-please owns the Release PR branch. Do not commit on your own checkout. Use a temporary worktree of that branch. Run each command on its own, from the repository root.
+release-please owns the Release PR branch. Do not commit on your own checkout. Use a temporary worktree of that branch. Run each command on its own, so that a refusal by a hook or an error stays readable. Steps 5 and 6 run inside the worktree: `cd .worktrees/release-note` in its own call first, and `cd` back to the repository root before step 7.
 
 1. Find the branch: `gh pr list --label "autorelease: pending" --json number,headRefName`. Zero results means there is no Release PR yet: stop. More than one means ask the user which one.
 2. `git fetch origin`
 3. `pnpm worktree:create release-note --base origin/<headRefName>`. It runs `pnpm install` in the worktree, which installs the git hooks.
 4. Read the version from `.worktrees/release-note/.release-please-manifest.json`. Write the note to `.worktrees/release-note/apps/documentation/src/content/docs/releases/vX.Y.Z.mdx`.
-5. In `.worktrees/release-note`: `git add apps/documentation/src/content/docs/releases/vX.Y.Z.mdx`, then `git commit -m "docs(ci): add the release note for vX.Y.Z"`. The hooks run. If one refuses, fix what it says and commit again.
-6. In `.worktrees/release-note`: `git push -u origin HEAD:<headRefName>`. The hooks run again. Never force the push. If it is rejected because release-please moved the branch, remove the worktree (step 7) and start again at step 2.
-7. From the repository root: `pnpm worktree:remove release-note`.
+5. `git add apps/documentation/src/content/docs/releases/vX.Y.Z.mdx`, then `git commit -m "docs(ci): add the release note for vX.Y.Z"`. The hooks run. If one refuses, fix what it says and commit again.
+6. `git push -u origin HEAD:<headRefName>`. The hooks run again. Never force the push. If it is rejected because release-please moved the branch, the note commit was never pushed, so `worktree:remove` would refuse. Throw the worktree away: from the repository root, `git worktree remove --force .worktrees/release-note`, then `git branch -D release-note`, then start again at step 2.
+7. From the repository root: `pnpm worktree:remove release-note`, then `git branch -d release-note`. `worktree:remove` keeps the branch, and the next run needs the name free.
 
-Never use `--no-verify`, `--force` or `--force-with-lease` here. release-please rebuilds the branch when `main` moves or the version changes, and that drops the note commit. Repeat these steps with the same text. If a step fails and you cannot fix it, stop and tell the user which step and its message.
+Never use `--no-verify`, `--force` or `--force-with-lease` here. release-please rebuilds the branch when `main` moves or the version changes, and that drops the note commit. Start again at step 2 with the same text, and name the file after the new version. If a step fails and you cannot fix it, stop and tell the user which step and its message.
 
 ## After the human merges
 
