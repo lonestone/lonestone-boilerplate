@@ -30,7 +30,8 @@ In the boilerplate repository (see "Producer or consumer" in `.boilerstone/READM
 
 release-please owns the Release PR branch. Run each command on its own, so that a refusal by a hook or an error stays readable.
 
-1. Find the branch: `gh pr list --label "autorelease: pending" --json number,headRefName`. Zero results means there is no Release PR yet: stop. More than one means ask the user which one.
+1. Find the branch, and check that the PR is the bot's, in one command: `gh pr list --state open --label "autorelease: pending" --json number,title,author,isCrossRepository,headRefName --jq '[.[] | select(.isCrossRepository == false and (.author.login | IN("app/github-actions", "app/release-please")) and (.headRefName | startswith("release-please--")))]'`. You need exactly one PR. Zero or several means stop, and tell the user why. The label alone proves nothing: anyone can add it, and you are about to push to that branch.
+   Show the user the PR number and title, and ask them to confirm, even if there is only one. Do nothing more until they do.
 2. `git fetch origin`
 3. `git status --short`. Empty means the tree is clean: use "Clean tree". Anything else means work is in progress: use "Work in progress". Never move uncommitted work out of the way.
 
@@ -47,13 +48,13 @@ A worktree is heavy on disk. Use the clone itself.
 
 ### Work in progress
 
-Use a temporary worktree, so that the work in the clone stays as it is. Do not commit on your own checkout.
+Use a temporary worktree, so that the work in the clone stays as it is. Do not commit on your own checkout. Use a plain `git worktree add`, not `pnpm worktree:create`: that one copies the `.env` files and picks ports, which this job does not need. The PR was verified as the bot's in step 1, so its scripts are the repo's own, and `pnpm install` in it is safe.
 
-1. `pnpm worktree:create release-note --base origin/<headRefName>`. It runs `pnpm install` in the worktree, which installs the git hooks.
-2. Read the version from `.worktrees/release-note/.release-please-manifest.json`. Write the note to `.worktrees/release-note/apps/documentation/src/content/docs/releases/vX.Y.Z.mdx`.
-3. `cd .worktrees/release-note` in its own call. Then `git add apps/documentation/src/content/docs/releases/vX.Y.Z.mdx`, then `git commit -m "docs(ci): add the release note for vX.Y.Z"`. The hooks run. If one refuses, fix what it says and commit again.
-4. `git push -u origin HEAD:<headRefName>`. The hooks run again. Never force the push. If it is rejected because release-please moved the branch, the note commit was never pushed, so `worktree:remove` would refuse. `cd` back to the repository root, run `git worktree remove --force .worktrees/release-note`, then `git branch -D release-note`, then start again from `git fetch origin`.
-5. `cd` back to the repository root. `pnpm worktree:remove release-note`, then `git branch -d release-note`. `worktree:remove` keeps the branch, and the next run needs the name free.
+1. `git worktree add .worktrees/release-note origin/<headRefName>`
+2. `cd .worktrees/release-note` in its own call. Then `pnpm install`. It installs what the hooks need.
+3. Read the version from `.release-please-manifest.json`. Write the note to `apps/documentation/src/content/docs/releases/vX.Y.Z.mdx`. Then `git add apps/documentation/src/content/docs/releases/vX.Y.Z.mdx`, then `git commit -m "docs(ci): add the release note for vX.Y.Z"`. The hooks run. If one refuses, fix what it says and commit again.
+4. `git push origin HEAD:<headRefName>`. The hooks run again. Never force the push. If it is rejected because release-please moved the branch, `cd` back to the repository root, run `git worktree remove --force .worktrees/release-note`, then start again from `git fetch origin`. That throws away only your note commit.
+5. `cd` back to the repository root, then `git worktree remove .worktrees/release-note`.
 
 ### Both paths
 
