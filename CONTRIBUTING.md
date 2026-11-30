@@ -28,7 +28,7 @@ That makes the title and description the future history. Reviewers: read them as
 
 ### Stacked pull requests
 
-Merge into `main` quickly. `main` does not have to stay stable: releases do, and CI tells us when something breaks. When a pull request is built on another one, wait until the lower one has landed. Then bring `main` in with `git merge origin/main` and target `main`. Never rebase or force-push a branch that another agent or person may use, because the squash rewrote the lower pull request's commits.
+Merge into `main` quickly. `main` does not have to stay stable. Releases do, and CI tells us when something breaks. When a pull request is built on another one, wait until the pull request below it has landed. Then bring `main` in with `git merge origin/main` and change its base branch to `main`. Never rebase or force-push a branch that another agent or person may use, because the squash rewrote the lower pull request's commits.
 
 ### Title
 
