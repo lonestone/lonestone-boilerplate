@@ -235,7 +235,6 @@ function createOnboardRelease(): string {
   writeFixtureFile(releasePath, '.boilerstone/docs/upgrade-runbook.md', '# Runbook')
   writeFixtureFile(releasePath, '.boilerstone/migration-intentions/TEMPLATE.md', '# Template')
   writeFixtureFile(releasePath, '.claude/skills/boilerstone-upgrade/SKILL.md', '# Upgrade')
-  writeFixtureFile(releasePath, '.cursor/skills/boilerstone-upgrade/SKILL.md', '# Upgrade')
   return releasePath
 }
 
