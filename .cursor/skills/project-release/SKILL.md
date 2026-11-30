@@ -23,7 +23,7 @@ In the boilerplate repository (see "Producer or consumer" in `.boilerstone/READM
 1. Ship in batches. Merge the pull requests of the batch first, then make one release. Follow "Ship in batches" in the canon. Do not open a release for each pull request.
 2. Find the open Release PR (label `autorelease: pending`). Wait until the batch is merged, because its version changes with every merge.
 3. Read the next version from `.release-please-manifest.json` on the Release PR.
-4. Write the text of the release note last, just before the human merges the Release PR. Use `CHANGELOG.md` and `git show` on the listed commits. The note is the human story of why this release exists. It is not a second changelog. Put it on the Release PR with `pnpm release:note`, as the "Put the note on the Release PR" section of the canon says. Do not make the worktree, the commit or the push yourself. If the version moved, run the script again with the same text. Do not rewrite the story.
+4. Write `apps/documentation/src/content/docs/releases/vX.Y.Z.mdx` last, on the Release PR branch, just before the human merges it. Use `CHANGELOG.md` and `git show` on the listed commits. The note is the human story of why this release exists. It is not a second changelog. If the version moved, rename the file. Do not rewrite the story.
 5. If the Release PR is open, verify its checks. The release-note check only blocks when the repository variable `REQUIRE_RELEASE_NOTE` is `true`; write the note anyway — it is the point of this skill. If a check fails, the error is the fix.
 
 ## After the human merges
