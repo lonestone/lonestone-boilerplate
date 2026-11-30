@@ -47,7 +47,7 @@ The same instructions lived in `AGENTS.md`, in four Cursor rules and in the READ
 
 - The content of the project's rules. Move and point; never change what a rule means.
 - `CLAUDE.md`, handled by `v1.5.0/one-source-agent-instructions`.
-- Skills under `.claude/skills/` and `.cursor/skills/`.
+- Skills under `.claude/skills/`.
 
 ## Reference Paths
 

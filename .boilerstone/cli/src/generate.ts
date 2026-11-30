@@ -23,11 +23,8 @@ export const PRODUCER_FILES_TO_REMOVE = [
   '.github/workflows/intention-gate.yml',
   '.github/workflows/intention-promote.yml',
   '.claude/skills/boilerstone-release',
-  '.cursor/skills/boilerstone-release',
   '.claude/skills/boilerstone-intention',
-  '.cursor/skills/boilerstone-intention',
   '.claude/skills/boilerstone-init',
-  '.cursor/skills/boilerstone-init',
   '.github/workflows/init-combos.yml',
   ...PRODUCER_ARTIFACTS.map((artifact) => `.boilerstone/${artifact}`),
 ]
