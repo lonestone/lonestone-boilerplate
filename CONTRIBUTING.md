@@ -26,9 +26,9 @@ This repository squash-merges every pull request. GitHub is configured so the sq
 
 That makes the title and description the future history. Reviewers: read them as the `git log` entry that will land, and request wording changes the same way you request code changes.
 
-### Stacked pull requests
+### Updating a branch
 
-Merge into `main` quickly. `main` does not have to stay stable. Releases do, and CI tells us when something breaks. When a pull request is built on another one, wait until the pull request below it has landed. Then bring `main` in with `git merge origin/main` and change its base branch to `main`. Never rebase or force-push a branch that another agent or person may use, because the squash rewrote the lower pull request's commits.
+Do not rebase a pull request branch. To bring in the latest `main`, run `git merge origin/main`. The squash merge and release-please only read the pull request title and description, so a branch's own history never reaches `main`. A rebase would only add a force-push, and anyone else on the branch would lose their work. A pull request built on another one does the same once that one has landed, then targets `main`.
 
 ### Title
 
