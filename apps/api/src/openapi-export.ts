@@ -13,7 +13,7 @@ import { NestFactory } from '@nestjs/core'
 import { AppModule } from './app.module'
 import { API_PREFIX, createApiOpenApiDocument } from './openapi'
 
-async function exportOpenApiDocument() {
+async function exportOpenApiDocument(): Promise<void> {
   const outputArg = process.argv[2]
   if (!outputArg) {
     throw new Error('Usage: openapi-export <output-file>')

@@ -69,6 +69,9 @@ function main() {
   // Written by `pnpm export`, which builds the document from the API modules
   const input = path.resolve('tmp', 'openapi.raw.json')
   const output = path.resolve('tmp', 'openapi.json')
+  if (!fs.existsSync(input)) {
+    throw new Error(`${input} is missing: run \`pnpm generate\`, which exports it first`)
+  }
   const spec = transformSpec(JSON.parse(fs.readFileSync(input, 'utf8')))
 
   fs.writeFileSync(output, JSON.stringify(spec, null, 2))
