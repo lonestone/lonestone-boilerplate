@@ -20,6 +20,7 @@
     "db:fresh": "npx mikro-orm schema:fresh --run",
     "db:fresh:seed": "npx mikro-orm schema:fresh --run --seed",
     "db:sync": "npx mikro-orm schema:update --run",
+    "openapi:export": "dotenvx run -f .env -f .env.example --ignore=MISSING_ENV_FILE --quiet -- node -r @swc-node/register src/openapi-export.ts",
     "auth:generate": "auth generate --config src/modules/auth/auth.cli.mts --yes",
     "test": "cross-env NODE_ENV=test vitest run --config=vitest.config.ts",
     "test:changed": "cross-env NODE_ENV=test vitest run --config=vitest.config.ts --changed origin/main",

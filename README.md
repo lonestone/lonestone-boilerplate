@@ -145,7 +145,6 @@ cp .env.example .env
 cp apps/api/.env.example apps/api/.env
 cp apps/web-spa/.env.example apps/web-spa/.env
 cp apps/web-ssr/.env.example apps/web-ssr/.env
-cp packages/openapi-generator/.env.example packages/openapi-generator/.env
 ```
 
 ⚠️ In most of those `.env` files, the API url and port are used. Remember to update all the files to match your API url and port.

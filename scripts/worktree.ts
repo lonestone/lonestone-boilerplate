@@ -28,8 +28,8 @@ worktree:create
     - the dev server ports of the web apps: WEB_SPA_PORT and WEB_SSR_PORT (the
       vite.config.ts files read them, and fall back to 5174 and 5173)
     - the local URLs that contain those ports (API_BASE_URL, TRUSTED_ORIGINS,
-      CLIENTS_WEB_APP_URL, CLIENTS_WEB_SSR_URL, STORAGE_ENDPOINT, VITE_API_URL,
-      API_URL), so the front of the worktree talks to the API of the worktree
+      CLIENTS_WEB_APP_URL, CLIENTS_WEB_SSR_URL, STORAGE_ENDPOINT, VITE_API_URL),
+      so the front of the worktree talks to the API of the worktree
   Ports are free on this machine and not used by another worktree's .env.
   Then it runs "pnpm install" in the worktree, which installs the git hooks.
   It prints the ports it chose.
@@ -46,13 +46,7 @@ worktree:remove
   intention included): nothing would be lost.
 `
 
-const ENV_FILES = [
-  '.env',
-  'apps/api/.env',
-  'apps/web-spa/.env',
-  'apps/web-ssr/.env',
-  'packages/openapi-generator/.env',
-]
+const ENV_FILES = ['.env', 'apps/api/.env', 'apps/web-spa/.env', 'apps/web-ssr/.env']
 
 const DEFAULT_PORTS = {
   DATABASE_PORT: 5111,

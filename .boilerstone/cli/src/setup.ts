@@ -631,14 +631,6 @@ function updateAllEnvFiles(config: EnvConfig, availableApps: AvailableApps): voi
     updateEnvFile(webSsrEnvPath, { VITE_API_URL: apiUrl })
   }
 
-  // OpenAPI Generator .env
-  if (availableApps.openapiGenerator && config.ports.api) {
-    const openapiEnvPath = join(projectRoot, 'packages/openapi-generator/.env')
-    // Includes the API global prefix: preprocess fetches `${API_URL}/docs.json`.
-    const apiUrl = `http://localhost:${config.ports.api}/api`
-    updateEnvFile(openapiEnvPath, { API_URL: apiUrl })
-  }
-
   console.log(`  ${colorize('✓', 'green')} Configuration values have been updated in .env files`)
 }
 
