@@ -1,7 +1,5 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import process from 'node:process'
-import fetch from 'node-fetch'
 
 /**
  * Preprocess the OpenAPI spec to add dynamic filter/sort arrays
@@ -67,23 +65,15 @@ function transformSpec(spec) {
   return spec
 }
 
-async function main() {
-  const url = `${process.env.API_URL}/docs.json`
-  const tmp = path.resolve('tmp', 'openapi.json')
-  const res = await fetch(url)
-  if (!res.ok) {
-    throw new Error(`Failed to fetch OpenAPI spec from ${url}: ${res.status} ${res.statusText}`)
-  }
-  const spec = transformSpec(await res.json())
+function main() {
+  // Written by `pnpm export`, which builds the document from the API modules
+  const input = path.resolve('tmp', 'openapi.raw.json')
+  const output = path.resolve('tmp', 'openapi.json')
+  const spec = transformSpec(JSON.parse(fs.readFileSync(input, 'utf8')))
 
-  fs.mkdirSync(path.dirname(tmp), { recursive: true })
-  fs.writeFileSync(tmp, JSON.stringify(spec, null, 2))
+  fs.writeFileSync(output, JSON.stringify(spec, null, 2))
   // oxlint-disable-next-line no-console
   console.log('✔ OpenAPI spec transformed with dynamic filter/sort arrays')
 }
 
-main().catch((error) => {
-  // oxlint-disable-next-line no-console
-  console.error(error)
-  process.exit(1)
-})
+main()

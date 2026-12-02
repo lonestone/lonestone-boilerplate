@@ -25,7 +25,7 @@ It includes the following jobs:
 #### Build
 
 - Builds all packages and applications with `pnpm -r build`.
-- Does not regenerate OpenAPI clients (that needs a running API).
+- Does not regenerate OpenAPI clients (run `pnpm generate` locally and commit the client).
 
 #### Type Check
 
