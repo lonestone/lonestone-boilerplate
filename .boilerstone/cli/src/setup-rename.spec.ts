@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vite-plus/test'
-import { rewriteWorkspaceScope } from './generate.js'
+import { rewriteWorkspaceScope } from './generate'
 
 const fixtures: string[] = []
 

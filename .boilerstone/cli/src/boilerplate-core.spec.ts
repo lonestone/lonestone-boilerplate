@@ -21,9 +21,9 @@ import {
   isPublishedCliTemplate,
   PRODUCER_FILES_TO_REMOVE,
   stripBoilerstoneProducerArtifacts,
-} from './generate.js'
-import { trackingState } from './tracking-state.js'
-import { isolatedGitEnv, spawnProcessSync } from './utils.js'
+} from './generate'
+import { trackingState } from './tracking-state'
+import { isolatedGitEnv, spawnProcessSync } from './utils'
 import {
   archiveGitReference,
   extractIntentionReferencePaths,
@@ -34,7 +34,7 @@ import {
   prepareUpgrade,
   resolveUpgradePath,
   resolveTargetReference,
-} from './boilerplate.js'
+} from './boilerplate'
 import {
   BOILERPLATE_SCRIPT_COMMAND,
   BOILERPLATE_SCRIPT_NAME,
@@ -55,7 +55,7 @@ import {
   promoteUnreleasedIntentions,
   readOptionValue,
   resolveTargetVersion,
-} from './boilerplate-core.js'
+} from './boilerplate-core'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)

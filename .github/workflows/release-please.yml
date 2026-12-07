@@ -194,7 +194,7 @@ jobs:
         run: pnpm --filter @lonestone/boilerstone-cli run build
 
       - name: Check the CLI is built
-        run: test -f .boilerstone/cli/dist/bin.js
+        run: test -f .boilerstone/cli/dist/bin.mjs
 
       # npm trades the id-token above for a publish token. That only works
       # while npmjs.com lists a trusted publisher for this package with

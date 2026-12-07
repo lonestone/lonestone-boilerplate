@@ -19,8 +19,8 @@ import {
   PRODUCER_FILES_TO_REMOVE,
   stripProducerOnlyBlocks,
   stripProducerOnlyBlocksFromText,
-} from './generate.js'
-import { isolatedGitEnv, runFileSync, spawnProcessSync } from './utils.js'
+} from './generate'
+import { isolatedGitEnv, runFileSync, spawnProcessSync } from './utils'
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../..')
 
