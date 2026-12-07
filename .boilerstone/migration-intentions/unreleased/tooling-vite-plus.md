@@ -22,8 +22,6 @@ Vite+ pins Vitest 5, so the workspace moves to Vitest 5. Inline Vitest projects 
 
 lefthook stays the only hook manager. Vite+ documents only a pre-commit hook, and the project needs `commit-msg` for commitlint. The type-aware lint rules that the type check turns on are off: they fire on existing code, and enabling them is a separate cleanup.
 
-The API keeps `unplugin-swc` and `vite-node`. Oxc can emit decorator metadata, but it writes `Object` for types imported from another file, and Nest's dependency injection reads those types.
-
 ## Applies When
 
 - The root `package.json` runs `oxlint` or `oxfmt`, or the root has `.oxlintrc.json` or `.oxfmtrc.json`.
@@ -60,7 +58,7 @@ The API keeps `unplugin-swc` and `vite-node`. Oxc can emit decorator metadata, b
 
 - The existing lint warnings and the type-aware rules turned off in `vite.config.ts`: enabling them is a separate cleanup.
 - `packages/ui` components: only its `tsconfig.json` loses `baseUrl`.
-- The API build, dev and test setup beyond the Vitest 5 project cleanup (`unplugin-swc`, `vite-node` stay).
+- The API build, dev and test setup beyond the Vitest 5 project cleanup: `unreleased/api-nestjs-12-esm` covers it.
 - The documentation app's scripts: Astro keeps its own CLI.
 - Cross-run CI task caching: Vite+ marks it experimental.
 

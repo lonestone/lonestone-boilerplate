@@ -1,15 +1,10 @@
 import { readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import dotenvx from '@dotenvx/dotenvx'
-import swc from 'unplugin-swc'
-import { defineConfig, lazyPlugins } from 'vite-plus'
+import { defineConfig } from 'vite-plus'
 
 const apiRoot = import.meta.dirname
 const migrationsDir = resolve(apiRoot, 'src/modules/db/migrations')
-
-const swcPlugin = swc.vite({
-  module: { type: 'es6' },
-})
 
 /** An absolute glob with forward slashes: Vitest matches the triggers with picomatch, even on Windows. */
 const projectGlob = (path: string): string => resolve(apiRoot, path).replaceAll('\\', '/')
@@ -27,7 +22,14 @@ export default defineConfig(({ mode }) => {
 
   return {
     appType: 'custom',
-    plugins: lazyPlugins(() => [swcPlugin]),
+    // Nest's dependency injection and MikroORM's ReflectMetadataProvider read the types that
+    // emitDecoratorMetadata writes. Oxc, Vite's own compiler, emits them like tsc for classes.
+    oxc: {
+      decorator: {
+        legacy: true,
+        emitDecoratorMetadata: true,
+      },
+    },
     resolve: {
       alias: resolveAlias,
     },

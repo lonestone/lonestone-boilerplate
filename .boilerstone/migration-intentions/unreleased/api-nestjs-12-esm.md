@@ -14,7 +14,7 @@ The API runs on stable NestJS 12.6 as an ES module, validates and documents rout
 
 NestJS 12 packages are ESM-only, so the API package becomes `"type": "module"`. Nest 12 also ships Standard Schema support: a validation pipe, a serializer interceptor, a `schema` option on `@Body` / `@Param` / `@Query`, and `standardSchema` on Swagger response decorators. That covers what `@lonestone/nzoth` provided, so the API drops it.
 
-Build, dev and tests share one Vite + SWC config. SWC keeps decorator metadata, and Vitest already depended on Vite. Vite emits one file per module (`preserveModules`), migrations included: a single bundle would rename clashing class names (`Post` becomes `Post$1`), which renames MikroORM entities and OpenAPI schemas. A Nest CLI Rspack build was tried first and dropped: it needed custom externals for the hoisted pnpm layout and a hand-built migrations list.
+Build, dev and tests share one Vite config, and Vitest already depended on Vite. Vite's own compiler, Oxc, writes the decorator metadata that Nest's dependency injection and MikroORM read, so SWC is gone. For a class type, Oxc writes the class like tsc does; a type that only exists at compile time (an interface, a `z.infer` type) becomes `Object`, as it already did at runtime with SWC. The MikroORM CLI loads the TypeScript sources through the Oxc loader `@oxc-node/core` instead of `@swc-node/register`. Vite emits one file per module (`preserveModules`), migrations included: a single bundle would rename clashing class names (`Post` becomes `Post$1`), which renames MikroORM entities and OpenAPI schemas. A Nest CLI Rspack build was tried first and dropped: it needed custom externals for the hoisted pnpm layout and a hand-built migrations list.
 
 In dev, `vite-node --watch` re-runs `main.ts` in the same process instead of restarting it. `main.ts` therefore closes the app before each re-run and initializes telemetry only once. Without that, the dev server keeps serving the old code and logs `EADDRINUSE`.
 
@@ -54,8 +54,8 @@ Work gap by gap. Skip example modules the project removed. Keep business logic a
    Done when: `dotenvx run -- npx mikro-orm migration:check` in `apps/api` reports the schema as up to date, no `.snapshot-*.json` remains, and the API boots and serves a route that reads the database.
 
 5. **Build, dev and tests on Vite** — signal: `apps/api/package.json` runs `nest build` / `nest start`, or `apps/api/vitest.config.ts` exists.
-   Replace it with the staged `apps/api/vite.config.ts`. Keep the project's own test settings when you move them, such as `forceRerunTriggers` and the e2e project's `isolate: false`. Adopt the `build`, `start`, `dev`, `test` and `test:changed` scripts. If the project has the `openapi:export` script, run `src/openapi-export.ts` with `vite-node` instead of `node -r @swc-node/register`, as in the staged script. Copy the reload hook and the one-time telemetry guard from the staged `main.ts`. Remove the Nest CLI builder options from `nest-cli.json`, but keep the CLI for schematics. Set `module.type: es6` in `.swcrc`. Remove `@swc/cli` if the project lists it.
-   Done when: `pnpm --filter=api build` emits one file per module, including `dist/main.js`, `dist/modules/db/db.config.js` (with its default export) and `dist/modules/db/migrations/*.js`; `pnpm --filter=api test` passes; `pnpm generate` leaves the client unchanged; and editing a controller twice while `pnpm --filter=api dev` runs serves the new code both times without `EADDRINUSE`.
+   Replace it with the staged `apps/api/vite.config.ts`. Keep the project's own test settings when you move them, such as `forceRerunTriggers` and the e2e project's `isolate: false`. Adopt the `build`, `start`, `dev`, `test` and `test:changed` scripts. If the project has the `openapi:export` script, run `src/openapi-export.ts` with `vite-node` instead of `node -r @swc-node/register`, as in the staged script. Copy the reload hook and the one-time telemetry guard from the staged `main.ts`. Remove the Nest CLI builder options from `nest-cli.json`, but keep the CLI for schematics. Delete `.swcrc`, and remove `@swc/cli`, `@swc/core`, `unplugin-swc` and `@swc-node/register` from `apps/api/package.json`. Add `@oxc-node/core` as a devDependency: the MikroORM CLI picks it up on its own. In `src/modules/auth/auth.cli.mts`, replace `require('@swc-node/register')` and the `require()` of `.ts` files with `createImporter` from `@oxc-node/core/importer`, as in the staged file: on Node below 26.2 the Oxc register hook cannot `require()` a decorated ES module.
+   Done when: `pnpm --filter=api build` emits one file per module, including `dist/main.js`, `dist/modules/db/db.config.js` (with its default export) and `dist/modules/db/migrations/*.js`; `pnpm --filter=api test` passes; `dotenvx run -- npx mikro-orm debug` in `apps/api` reports TypeScript support enabled (oxc); `pnpm --filter=api auth:generate` finishes without error; `pnpm generate` leaves the client unchanged; and editing a controller twice while `pnpm --filter=api dev` runs serves the new code both times without `EADDRINUSE`.
 
 ## Out of Scope
 
@@ -72,9 +72,9 @@ Work gap by gap. Skip example modules the project removed. Keep business logic a
 - `pnpm-workspace.yaml` — **adapt**
 - `apps/api/tsconfig.json` — **adapt**
 - `apps/api/vite.config.ts` — **adapt**
-- `apps/api/.swcrc` — **copy**
 - `apps/api/nest-cli.json` — **copy**
 - `apps/api/src/main.ts` — **adapt**
+- `apps/api/src/modules/auth/auth.cli.mts` — **adapt**
 - `apps/api/src/common/http/` — **copy**
 - `apps/api/src/modules/db/db.config.ts` — **adapt**
 - `apps/api/src/modules/db/db.service.ts` — **adapt**

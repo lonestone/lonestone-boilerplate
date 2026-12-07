@@ -38,7 +38,6 @@
       "ignoreFiles": ["src/test/**"],
       "ignoreDependencies": [
         "pino-pretty",
-        "@swc-node/register",
         "source-map-support",
         "test",
         "kysely",
