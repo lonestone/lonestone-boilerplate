@@ -93,7 +93,7 @@ After `prepare`, the actual work begins: applying the staged intentions one at a
 
 ## Tutorial: running an upgrade with an AI agent
 
-The protocol works with any executor, but the supported path ships with the system: onboarding copies a `boilerstone-upgrade` skill for Claude Code (`.claude/skills/`) and Cursor (`.cursor/skills/`), both thin shims over the same runbook.
+The protocol works with any executor, but the supported path ships with the system: onboarding copies a `boilerstone-upgrade` skill in `.claude/skills/`, a thin shim over the runbook. Cursor also loads skills from that folder.
 
 1. **Stage the upgrade.** Run `pnpm boilerplate upgrade` yourself, or let the agent run it. This is the contained part described above: clean worktree required, dedicated branch, disposable workspace.
 2. **Open an agent session in your project** — not in the boilerplate repository — and invoke the skill: `/boilerstone-upgrade` in Claude Code, or the `boilerstone-upgrade` skill in Cursor. It reads `.boilerstone/upgrade/upgrade-session.md` and follows the [runbook](./upgrade-runbook.md) exactly.

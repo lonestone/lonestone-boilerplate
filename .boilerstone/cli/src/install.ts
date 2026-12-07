@@ -357,7 +357,6 @@ async function offerOnboardCommit(cwd: string, workspaceChanged: boolean): Promi
   const paths = [
     '.boilerstone',
     '.claude/skills/boilerstone-upgrade',
-    '.cursor/skills/boilerstone-upgrade',
     'package.json',
     '.gitignore',
     ...(workspaceChanged ? ['pnpm-workspace.yaml', 'pnpm-lock.yaml'] : []),
@@ -486,12 +485,7 @@ async function runOnboard(options: InstallerOptions, repoUrl: string, cwd: strin
   if (!existsSync(join(cwd, 'package.json'))) {
     die('Run this at the root of an existing project (package.json not found)')
   }
-  fetchSubdirs(
-    repoUrl,
-    ref,
-    ['.boilerstone', '.claude/skills/boilerstone-upgrade', '.cursor/skills/boilerstone-upgrade'],
-    cwd,
-  )
+  fetchSubdirs(repoUrl, ref, ['.boilerstone', '.claude/skills/boilerstone-upgrade'], cwd)
   rmSync(join(cwd, '.boilerstone/boilerplate.json'), { force: true })
   const workspacePath = join(cwd, 'pnpm-workspace.yaml')
   const workspaceBefore = readOptionalFile(workspacePath)

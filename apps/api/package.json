@@ -21,8 +21,10 @@
     "db:fresh": "dotenvx run -- npx mikro-orm schema:fresh --run",
     "db:fresh:seed": "dotenvx run -- npx mikro-orm schema:fresh --run --seed",
     "db:sync": "dotenvx run -- npx mikro-orm schema:update --run",
+    "openapi:export": "dotenvx run -f .env -f .env.example --ignore=MISSING_ENV_FILE --quiet -- vite-node src/openapi-export.ts",
     "auth:generate": "dotenvx run -- auth generate --config src/modules/auth/auth.cli.mts --yes",
     "test": "cross-env NODE_ENV=test vp test run --config=vite.config.ts",
+    "test:changed": "cross-env NODE_ENV=test vp test run --config=vite.config.ts --changed origin/main",
     "test:watch": "cross-env NODE_ENV=test vp test --config=vite.config.ts --watch"
   },
   "dependencies": {

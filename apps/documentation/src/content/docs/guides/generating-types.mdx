@@ -5,21 +5,28 @@ description: Generate types and SDKs from the OpenAPI schema
 
 ## How to generate types
 
-For the types to be generated, you need to have the OpenAPI schema available. Which means your **API needs to be running without errors**.
-
-The generator fetches `${API_URL}/docs.json`. `API_URL` in `packages/openapi-generator/.env` must include the API global prefix, for example `http://localhost:3000/api`. Do not add a second `/api` in the fetch path.
-
-You can generate the types by running the following command (at root level):
+Run this at the root of the repository:
 
 ```bash
 pnpm generate
 ```
 
-This will generate the types in the `packages/openapi-generator/client` folder. Those types are automatically imported by the frontend apps.
+It needs neither a running API nor a database. It writes the client to `packages/openapi-generator/client`, which the frontend apps import.
 
-:::note
-The `dev` command will watch for changes in the OpenAPI schema and regenerate the types automatically.
-:::
+```mermaid
+flowchart LR
+  A[API modules and controllers] -->|pnpm export| B[tmp/openapi.raw.json]
+  B -->|pnpm preprocess| C[tmp/openapi.json]
+  C -->|openapi-ts| D[client/]
+```
+
+1. **Export.** The API builds its OpenAPI document from its modules and writes it to a file. Nest starts in preview mode: it reads the controllers and their decorators, but runs no provider. So nothing connects to Postgres, and no HTTP server listens. The document is the same one the API serves on `/api/docs.json` in development: both are built by the same function.
+2. **Preprocess.** The generator turns the sort and filter query parameters into typed arrays.
+3. **Generate.** `openapi-ts` writes the types, the Zod schemas and the SDK.
+
+The export reads `apps/api/.env`. A value missing there comes from `apps/api/.env.example`, so it works in a fresh clone. Nothing is contacted, so placeholder values are fine. If a route only exists when an env variable is set, the export follows your `.env`.
+
+`pnpm dev` runs the same generation once, when it starts. Run `pnpm generate` again after you change a route or a schema.
 
 ## Usage in frontend apps
 
@@ -67,4 +74,4 @@ for the enum to be namely exported.
 ## What to watch out for
 
 - Don't forget to commit your generated types to the repository, as they will be used for production builds.
-- If your type do not refresh, check out for API errors in your console. If the API is not running, the types generation can't occur.
+- If your types do not refresh, run `pnpm generate` again and read its output. An API module that fails to load stops the export with its error.

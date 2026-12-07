@@ -69,6 +69,34 @@ export default defineConfig({
         },
       },
       {
+        files: ['apps/api/src/**/*.ts'],
+        rules: {
+          'eslint/no-restricted-properties': [
+            'warn',
+            {
+              property: 'fork',
+              message:
+                'Avoid em.fork() in the API: a request already has its own EntityManager. Use @Transactional() for several writes. If the fork is justified, comment why, then // oxlint-disable-next-line. See references/backend.mdx, Queries.',
+            },
+            {
+              property: 'transactional',
+              message:
+                'Avoid em.transactional() by hand: decorate the method with @Transactional(). See references/backend.mdx, Queries.',
+            },
+          ],
+        },
+      },
+      {
+        files: [
+          'apps/api/src/**/*.spec.ts',
+          'apps/api/src/**/*.e2e-spec.ts',
+          'apps/api/src/test/**',
+        ],
+        rules: {
+          'eslint/no-restricted-properties': 'off',
+        },
+      },
+      {
         files: ['apps/api/**/*.entity.ts'],
         rules: {
           'eslint/max-classes-per-file': ['error', 1],

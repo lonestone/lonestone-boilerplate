@@ -278,6 +278,7 @@ export class User {
 - Use the EntityManager for database operations
 - A request does not run in a transaction. Each `em.flush()` runs in its own transaction, and that is all the default gives you.
 - One `flush()` in a method is atomic: leave it as is. Two or more `flush()` calls in one method are not atomic, so decorate the method with `@Transactional()` (from `@mikro-orm/decorators/legacy`; the class needs an `em` property). It joins a transaction that is already open. Do not wrap every method in `em.transactional()`.
+- In a service, avoid calling `em.fork()` or `em.transactional()` by hand: use `@Transactional()`. `em.fork()` can still be justified, for example outside a request (a job, a script). Then write a comment that says why, and add `// oxlint-disable-next-line eslint/no-restricted-properties`. The linter warns on both calls in `apps/api/src`, except in specs and `src/test`.
 - Replace a collection with `em.assign(entity, { tags })` or `entity.tags.set(items)`. Do not remove and add items by hand: `set` skips the write when nothing changed.
 - Ensure you have a MikroORM Context. Mikro provides one for each request by default, but if you call a method from a CRON you'll need to create one or use the EnsureRequestContext decorator.
 - Optimize queries for performance
@@ -329,8 +330,7 @@ export class PublicController {
 
 ## Testing
 
-- Write unit tests for services
-- Write integration tests for controllers
+- Test the routes with e2e tests (`*.e2e-spec.ts`) and complex business logic with unit tests. Do not unit test a service its routes already cover, and do not test one-off scripts. See [API testing](/lonestone-boilerplate/guides/api-testing)
 - Use vitest for testing
 - Mock external dependencies
 - Build test data with the module factories, and pass only the values the test checks. See [Entity factories](/lonestone-boilerplate/guides/factories)

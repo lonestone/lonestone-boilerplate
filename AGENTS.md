@@ -13,15 +13,18 @@ Always read the [README.md](./README.md) before saying or doing anything.
 
 Always read the [INDEX.md](./apps/documentation/INDEX.md) file before starting a new conversation.
 
-Read all the documentation cited in the README.md file that could be useful to understand the context of query:
-- Always read general documentation
-- Read frontend guidelines when working on frontend code
-- Read backend guidelines when working on backend code
+A rule is written in one place: a file in `apps/documentation/src/content/docs/references/`. This file only points to them. Read the ones that fit your task, and follow them:
 
-You must always follow these guidelines.
+- General, always: `references/general.mdx`
+- Backend, when working on `apps/api`: `references/backend.mdx`
+- Frontend, when working on `apps/web-spa` or `apps/web-ssr`: `references/frontend.mdx`
+- Documentation, whenever you write any doc, a README included: `references/0_documentation.mdx`. READMEs stay short and point to the documentation app. Docs never go in a `docs/` folder.
+- Commits and pull requests: `CONTRIBUTING.md`
+- Anything else the README cites that fits your task
 
-Before committing or opening a PR, read `CONTRIBUTING.md` and follow it.
 Never write the token `BREAKING-CHANGE:` in a commit message unless you intend to force a major release.
+
+Tests: write API e2e tests (`*.e2e-spec.ts`) for routes, and unit tests only for complex business logic. No unit tests for what routes already cover, no tests for one-off scripts. Read `apps/documentation/src/content/docs/guides/api-testing.mdx` before writing any test. While you work, run `pnpm test:changed`; run `pnpm test` once before you open a pull request or call it ready to merge. Details in the same guide, section "When to run what".
 
 Format with `pnpm fmt` and validate with `pnpm check` (format, lint and types). Never use Prettier.
 

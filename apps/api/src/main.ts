@@ -1,16 +1,13 @@
 import { StandardSchemaSerializerInterceptor, StandardSchemaValidationPipe } from '@nestjs/common'
 import { NestFactory, Reflector } from '@nestjs/core'
 import type { NestExpressApplication } from '@nestjs/platform-express'
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger'
 import { apiReference } from '@scalar/nestjs-api-reference'
 import express from 'express'
 import { Logger, LoggerErrorInterceptor } from 'nestjs-pino'
 import { AppModule } from './app.module'
-import { addRegisteredSchemas, standardSchemaConverter } from './common/http/openapi'
 import { config } from './config/env.config'
 import { initialiazeTelemetry } from './instrument'
-
-const PREFIX = '/api'
+import { API_PREFIX, createApiOpenApiDocument } from './openapi'
 
 async function bootstrap() {
   // Initialize telemetry once: in dev, vite-node re-runs this file in the same process
@@ -46,7 +43,7 @@ async function bootstrap() {
   // keeps express.raw for the webhook path when a Stripe handler is added.
   // The global AuthGuard also applies to that handler: mark it @AllowAnonymous().
   app.use((req: express.Request, res: express.Response, next: express.NextFunction) => {
-    if (req.originalUrl.startsWith(`${PREFIX}/stripe/webhook`)) {
+    if (req.originalUrl.startsWith(`${API_PREFIX}/stripe/webhook`)) {
       return express.raw({ type: 'application/json' })(req, res, next)
     }
     next()
@@ -57,30 +54,19 @@ async function bootstrap() {
     credentials: true,
   })
 
-  app.setGlobalPrefix(PREFIX)
+  app.setGlobalPrefix(API_PREFIX)
 
   if (config.env === 'development') {
-    const swaggerConfig = new DocumentBuilder()
-      .setOpenAPIVersion('3.1.0')
-      .setTitle('Lonestone API')
-      .setDescription('The Lonestone API description')
-      .setVersion('1.0')
-      .addTag('@lonestone')
-      .build()
+    const document = createApiOpenApiDocument(app)
 
-    const document = SwaggerModule.createDocument(app, swaggerConfig, {
-      standardSchemaConverter,
-    })
-    addRegisteredSchemas(document)
-
-    app.use(`${PREFIX}/docs.json`, (_: express.Request, res: express.Response) => {
+    app.use(`${API_PREFIX}/docs.json`, (_: express.Request, res: express.Response) => {
       res.json(document)
     })
 
     app.use(
-      `${PREFIX}/docs`,
+      `${API_PREFIX}/docs`,
       apiReference({
-        url: `${PREFIX}/docs.json`,
+        url: `${API_PREFIX}/docs.json`,
       }),
     )
   }

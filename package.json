@@ -1,6 +1,6 @@
 {
   "name": "boilerstone",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "private": true,
   "description": "Monorepo for Lonestone project",
   "keywords": [],
@@ -20,6 +20,7 @@
     "fmt": "vp fmt",
     "generate": "pnpm --filter=@boilerstone/openapi-generator run generate",
     "test": "vp run -r test",
+    "test:changed": "vp run -r test:changed",
     "docs-only": "pnpm --filter=@boilerstone/documentation run dev",
     "knip": "knip --no-exit-code",
     "lint:pr": "vpx ./scripts/lint-pr.ts",

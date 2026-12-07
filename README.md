@@ -145,7 +145,6 @@ cp .env.example .env
 cp apps/api/.env.example apps/api/.env
 cp apps/web-spa/.env.example apps/web-spa/.env
 cp apps/web-ssr/.env.example apps/web-ssr/.env
-cp packages/openapi-generator/.env.example packages/openapi-generator/.env
 ```
 
 ⚠️ In most of those `.env` files, the API url and port are used. Remember to update all the files to match your API url and port.
@@ -247,8 +246,8 @@ Whether a project versions, and what each environment runs, is documented in [Re
 ### AI Agents good practice
 When working with an AI Agent (such as Copilot, Cursor or Claude), please follow these guidelines:
 
-- Do not add rules to the repo. You are encouraged to create your own so that it benefits several projects.
-- Exception: the committed product shims are `boilerstone-*`, `finalize-pr`, and `project-release` under `.claude/skills/` and `.cursor/skills/`. They must stay thin and point to their canon (`CONTRIBUTING.md` or `.boilerstone/docs/`).
+- Do not add personal rules to the repo. Keep your own in your user settings, so they benefit several projects. The project's rules live in one place, `apps/documentation/src/content/docs/references/`, and [`AGENTS.md`](./AGENTS.md) points to them.
+- Exception: the committed product shims are `boilerstone-*`, `finalize-pr`, and `project-release` under `.claude/skills/`, which Cursor also loads. They must stay thin and point to their canon (`CONTRIBUTING.md` or `.boilerstone/docs/`).
 - If the agent needs markdown documents (like specifications or TODO tasks), write them in the documentation app (`apps/documentation`), not in a side `docs/` folder.
 
 ## 🤝 Contributing
@@ -261,7 +260,7 @@ The stack technical documentation is available in the `apps/documentation/` fold
 
 After cloning this repo, we advise putting your project specific documentation in app `README`s, or in `apps/documentation` as the center of all docs. This contains information about the "business" side of the project.
 
-This documentation is also used by our custom cursor rules.
+The agents read the guidelines below through [`AGENTS.md`](./AGENTS.md).
 
 - [General Guidelines](apps/documentation/src/content/docs/references/general.mdx)
 - [Frontend Guidelines](apps/documentation/src/content/docs/references/frontend.mdx)
