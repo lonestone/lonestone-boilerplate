@@ -36,20 +36,6 @@ function extractChildren(schema: JsonSchema, components: Record<string, JsonSche
   return result
 }
 
-function stripTitles(node: unknown): unknown {
-  if (Array.isArray(node)) {
-    return node.map(stripTitles)
-  }
-  if (!node || typeof node !== 'object') {
-    return node
-  }
-  return Object.fromEntries(
-    Object.entries(node)
-      .filter(([key]) => key !== 'title')
-      .map(([key, value]) => [key, DATA_KEYS.has(key) ? value : stripTitles(value)]),
-  )
-}
-
 export const standardSchemaConverter: StandardSchemaConverter = (schema, { schemaType }) => {
   const result = createSchema(schema as z.ZodType, {
     io: schemaType,
@@ -74,17 +60,6 @@ export const standardSchemaConverter: StandardSchemaConverter = (schema, { schem
     schema: extractTitledSchemas(root, components) as JsonSchema,
     components,
   }
-}
-
-/**
- * JSON schema of one `sort` / `filter` item, for the `items` of the query string parameter.
- * `packages/openapi-generator/preprocess` turns `{ type: 'string', format, items }` into a typed array,
- * and the client joins it back into a string. Titles are stripped so the items stay inline.
- */
-export function queryItemsSchema(itemSchema: z.ZodType): JsonSchema {
-  return stripTitles(
-    createSchema(itemSchema, { io: 'output', openapiVersion: '3.1.0' }).schema,
-  ) as JsonSchema
 }
 
 const registeredSchemas = new Set<z.ZodType>()

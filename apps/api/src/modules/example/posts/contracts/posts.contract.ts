@@ -1,6 +1,6 @@
-import { createFilterQueryStringSchema } from '../../../../common/http/filtering'
+import { createFilterQuerySchema } from '../../../../common/http/filtering'
 import { createPaginationQuerySchema, paginatedSchema } from '../../../../common/http/pagination'
-import { createSortingQueryStringSchema } from '../../../../common/http/sorting'
+import { createSortingQuerySchema } from '../../../../common/http/sorting'
 import { z } from 'zod'
 import { mediaSchema } from '../../../media/contracts/media.contract'
 import { IMAGE_MIME_TYPES } from '../../../media/media-file-type.util'
@@ -30,15 +30,15 @@ export const postContentSchema = z
     description: 'Schema for content items (text, image, video)',
   })
 
-export const enabledPostSortingKey = ['title', 'createdAt'] as const
+export const enabledPostSortingKey = ['createdAt', 'publishedAt'] as const
 
-export const postSortingSchema = createSortingQueryStringSchema(enabledPostSortingKey)
+export const postSortingSchema = createSortingQuerySchema(enabledPostSortingKey)
 
 export type PostSorting = z.infer<typeof postSortingSchema>
 
 export const enabledPostFilteringKeys = ['title', 'tag'] as const
 
-export const postFilteringSchema = createFilterQueryStringSchema(enabledPostFilteringKeys)
+export const postFilteringSchema = createFilterQuerySchema(enabledPostFilteringKeys)
 
 export type PostFiltering = z.infer<typeof postFilteringSchema>
 

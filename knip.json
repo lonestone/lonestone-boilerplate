@@ -56,7 +56,9 @@
     "apps/documentation": {
       "ignoreDependencies": ["zod"]
     },
-    "packages/openapi-generator": {},
+    "packages/openapi-generator": {
+      "entry": ["client-config.ts"]
+    },
     ".boilerstone/cli": {
       "entry": ["src/bin.ts!"]
     }

@@ -15,14 +15,12 @@ It needs neither a running API nor a database. It writes the client to `packages
 
 ```mermaid
 flowchart LR
-  A[API modules and controllers] -->|pnpm export| B[tmp/openapi.raw.json]
-  B -->|pnpm preprocess| C[tmp/openapi.json]
-  C -->|openapi-ts| D[client/]
+  A[API modules and controllers] -->|pnpm export| B[tmp/openapi.json]
+  B -->|openapi-ts| C[client/]
 ```
 
 1. **Export.** The API builds its OpenAPI document from its modules and writes it to a file. Nest starts in preview mode: it reads the controllers and their decorators, but runs no provider. So nothing connects to Postgres, and no HTTP server listens. The document is the same one the API serves on `/api/docs.json` in development: both are built by the same function.
-2. **Preprocess.** The generator turns the sort and filter query parameters into typed arrays.
-3. **Generate.** `openapi-ts` writes the types, the Zod schemas and the SDK.
+2. **Generate.** `openapi-ts` writes the types, the Zod schemas and the SDK.
 
 The export reads `apps/api/.env`. A value missing there comes from `apps/api/.env.example`, so it works in a fresh clone. Nothing is contacted, so placeholder values are fine. If a route only exists when an env variable is set, the export follows your `.env`.
 

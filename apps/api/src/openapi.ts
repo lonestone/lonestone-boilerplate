@@ -1,6 +1,7 @@
 import type { INestApplication } from '@nestjs/common'
 import type { OpenAPIObject } from '@nestjs/swagger'
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger'
+import { describeJsonQueryParameters } from './common/http/json-query'
 import { addRegisteredSchemas, standardSchemaConverter } from './common/http/openapi'
 
 export const API_PREFIX = '/api'
@@ -22,5 +23,6 @@ export function createApiOpenApiDocument(app: INestApplication): OpenAPIObject {
     standardSchemaConverter,
   })
   addRegisteredSchemas(document)
+  describeJsonQueryParameters(document)
   return document
 }

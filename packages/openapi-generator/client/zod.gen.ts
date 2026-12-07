@@ -60,22 +60,6 @@ export const zPaginationQuerySchema = z.object({
 });
 
 /**
- * SortingQueryStringSchema
- *
- * Schema for sorting items
- */
-export const zSortingQueryStringSchema = z.string();
-
-/**
- * FilterQueryStringSchema
- *
- * Filtering query string, in the format of "property:rule[:value];property:rule[:value];..."
- * Available rules: eq, neq, gt, gte, lt, lte, like, nlike, in, nin, isnull, isnotnull
- * Available properties: title, tag
- */
-export const zFilterQueryStringSchema = z.string();
-
-/**
  * CommentsSchema
  *
  * Schema for a paginated list of comments
@@ -829,104 +813,6 @@ export const zUserProfile = z.object({
     skills: z.optional(z.array(z.string()))
 });
 
-export const zCommentsControllerGetCommentsSortItem = z.object({
-    property: z.enum(['createdAt', 'authorName']),
-    direction: z.enum(['asc', 'desc'])
-});
-
-export const zCommentsControllerGetCommentsSortArray = z.array(zCommentsControllerGetCommentsSortItem);
-
-export const zCommentsControllerGetCommentsFilterItem = z.object({
-    property: z.enum(['content']),
-    rule: z.enum([
-        'eq',
-        'neq',
-        'gt',
-        'gte',
-        'lt',
-        'lte',
-        'like',
-        'nlike',
-        'in',
-        'nin',
-        'isnull',
-        'isnotnull'
-    ]),
-    value: z.optional(z.string())
-});
-
-export const zCommentsControllerGetCommentsFilterArray = z.array(zCommentsControllerGetCommentsFilterItem);
-
-export const zCommentsControllerGetCommentRepliesSortItem = z.object({
-    property: z.enum(['createdAt', 'authorName']),
-    direction: z.enum(['asc', 'desc'])
-});
-
-export const zCommentsControllerGetCommentRepliesSortArray = z.array(zCommentsControllerGetCommentRepliesSortItem);
-
-export const zPostControllerGetUserPostsSortItem = z.object({
-    property: z.enum(['title', 'createdAt']),
-    direction: z.enum(['asc', 'desc'])
-});
-
-export const zPostControllerGetUserPostsSortArray = z.array(zPostControllerGetUserPostsSortItem);
-
-export const zPostControllerGetUserPostsFilterItem = z.object({
-    property: z.enum(['title', 'tag']),
-    rule: z.enum([
-        'eq',
-        'neq',
-        'gt',
-        'gte',
-        'lt',
-        'lte',
-        'like',
-        'nlike',
-        'in',
-        'nin',
-        'isnull',
-        'isnotnull'
-    ]),
-    value: z.optional(z.string())
-});
-
-export const zPostControllerGetUserPostsFilterArray = z.array(zPostControllerGetUserPostsFilterItem);
-
-export const zPublicPostControllerGetPostsSortItem = z.object({
-    property: z.enum(['title', 'createdAt']),
-    direction: z.enum(['asc', 'desc'])
-});
-
-export const zPublicPostControllerGetPostsSortArray = z.array(zPublicPostControllerGetPostsSortItem);
-
-export const zPublicPostControllerGetPostsFilterItem = z.object({
-    property: z.enum(['title', 'tag']),
-    rule: z.enum([
-        'eq',
-        'neq',
-        'gt',
-        'gte',
-        'lt',
-        'lte',
-        'like',
-        'nlike',
-        'in',
-        'nin',
-        'isnull',
-        'isnotnull'
-    ]),
-    value: z.optional(z.string())
-});
-
-export const zPublicPostControllerGetPostsFilterArray = z.array(zPublicPostControllerGetPostsFilterItem);
-
-export const zPublicAuthorControllerGetAuthorPostsSortItem = z.object({
-    property: z.enum(['title', 'createdAt']),
-    direction: z.enum(['asc', 'desc'])
-});
-
-export const zPublicAuthorControllerGetAuthorPostsSortArray = z.array(zPublicAuthorControllerGetAuthorPostsSortItem);
-
 export const zAppControllerGetHelloData = z.object({
     body: z.optional(z.never()),
     path: z.optional(z.never()),
@@ -941,8 +827,28 @@ export const zCommentsControllerGetCommentsData = z.object({
     query: z.optional(z.object({
         offset: z.optional(z.int().gte(0).lte(9007199254740991)).default(0),
         pageSize: z.optional(z.int().gte(1).lte(100)).default(20),
-        sort: z.optional(zCommentsControllerGetCommentsSortArray),
-        filter: z.optional(zCommentsControllerGetCommentsFilterArray)
+        sort: z.optional(z.array(z.object({
+            property: z.enum(['createdAt', 'authorName']),
+            direction: z.enum(['asc', 'desc'])
+        }))),
+        filter: z.optional(z.array(z.object({
+            property: z.enum(['content']),
+            rule: z.enum([
+                'eq',
+                'neq',
+                'gt',
+                'gte',
+                'lt',
+                'lte',
+                'like',
+                'nlike',
+                'in',
+                'nin',
+                'isnull',
+                'isnotnull'
+            ]),
+            value: z.optional(z.string())
+        })))
     }))
 });
 
@@ -1000,7 +906,10 @@ export const zCommentsControllerGetCommentRepliesData = z.object({
     query: z.optional(z.object({
         offset: z.optional(z.int().gte(0).lte(9007199254740991)).default(0),
         pageSize: z.optional(z.int().gte(1).lte(100)).default(20),
-        sort: z.optional(zCommentsControllerGetCommentRepliesSortArray)
+        sort: z.optional(z.array(z.object({
+            property: z.enum(['createdAt', 'authorName']),
+            direction: z.enum(['asc', 'desc'])
+        })))
     }))
 });
 
@@ -1012,8 +921,28 @@ export const zPostControllerGetUserPostsData = z.object({
     query: z.optional(z.object({
         offset: z.optional(z.int().gte(0).lte(9007199254740991)).default(0),
         pageSize: z.optional(z.int().gte(1).lte(100)).default(20),
-        sort: z.optional(zPostControllerGetUserPostsSortArray),
-        filter: z.optional(zPostControllerGetUserPostsFilterArray)
+        sort: z.optional(z.array(z.object({
+            property: z.enum(['createdAt', 'publishedAt']),
+            direction: z.enum(['asc', 'desc'])
+        }))),
+        filter: z.optional(z.array(z.object({
+            property: z.enum(['title', 'tag']),
+            rule: z.enum([
+                'eq',
+                'neq',
+                'gt',
+                'gte',
+                'lt',
+                'lte',
+                'like',
+                'nlike',
+                'in',
+                'nin',
+                'isnull',
+                'isnotnull'
+            ]),
+            value: z.optional(z.string())
+        })))
     }))
 });
 
@@ -1136,8 +1065,28 @@ export const zPublicPostControllerGetPostsData = z.object({
     query: z.optional(z.object({
         offset: z.optional(z.int().gte(0).lte(9007199254740991)).default(0),
         pageSize: z.optional(z.int().gte(1).lte(100)).default(20),
-        sort: z.optional(zPublicPostControllerGetPostsSortArray),
-        filter: z.optional(zPublicPostControllerGetPostsFilterArray)
+        sort: z.optional(z.array(z.object({
+            property: z.enum(['createdAt', 'publishedAt']),
+            direction: z.enum(['asc', 'desc'])
+        }))),
+        filter: z.optional(z.array(z.object({
+            property: z.enum(['title', 'tag']),
+            rule: z.enum([
+                'eq',
+                'neq',
+                'gt',
+                'gte',
+                'lt',
+                'lte',
+                'like',
+                'nlike',
+                'in',
+                'nin',
+                'isnull',
+                'isnotnull'
+            ]),
+            value: z.optional(z.string())
+        })))
     }))
 });
 
@@ -1161,7 +1110,10 @@ export const zPublicAuthorControllerGetAuthorPostsData = z.object({
     query: z.optional(z.object({
         offset: z.optional(z.int().gte(0).lte(9007199254740991)).default(0),
         pageSize: z.optional(z.int().gte(1).lte(100)).default(20),
-        sort: z.optional(zPublicAuthorControllerGetAuthorPostsSortArray)
+        sort: z.optional(z.array(z.object({
+            property: z.enum(['createdAt', 'publishedAt']),
+            direction: z.enum(['asc', 'desc'])
+        })))
     }))
 });
 

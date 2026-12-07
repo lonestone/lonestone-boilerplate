@@ -1,10 +1,11 @@
 import type { FilterQuery, QueryOrderMap } from '@mikro-orm/core'
-import type {
-  CommentFiltering,
-  CommentPagination,
-  CommentSorting,
-  CreateCommentInput,
-  UpdateCommentInput,
+import {
+  type CommentFiltering,
+  type CommentPagination,
+  type CommentSorting,
+  type CreateCommentInput,
+  enabledCommentSortingKey,
+  type UpdateCommentInput,
 } from './contracts/comments.contract'
 import { EntityManager, wrap } from '@mikro-orm/core'
 import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common'
@@ -106,7 +107,7 @@ export class CommentsService {
 
     const orderBy: QueryOrderMap<Comment> = buildOrderBy({
       sort,
-      allowedProperties: ['createdAt', 'authorName'] as const,
+      allowedProperties: enabledCommentSortingKey,
       defaultProperty: 'createdAt',
     })
 
@@ -134,7 +135,7 @@ export class CommentsService {
 
     const orderBy: QueryOrderMap<Comment> = buildOrderBy({
       sort,
-      allowedProperties: ['createdAt', 'authorName'] as const,
+      allowedProperties: enabledCommentSortingKey,
       defaultProperty: 'createdAt',
     })
 

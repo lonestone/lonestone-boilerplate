@@ -59,22 +59,6 @@ export type PaginationQuerySchema = {
 };
 
 /**
- * SortingQueryStringSchema
- *
- * Schema for sorting items
- */
-export type SortingQueryStringSchema = string;
-
-/**
- * FilterQueryStringSchema
- *
- * Filtering query string, in the format of "property:rule[:value];property:rule[:value];..."
- * Available rules: eq, neq, gt, gte, lt, lte, like, nlike, in, nin, isnull, isnotnull
- * Available properties: title, tag
- */
-export type FilterQueryStringSchema = string;
-
-/**
  * CommentsSchema
  *
  * Schema for a paginated list of comments
@@ -787,65 +771,6 @@ export type UserProfile = {
     skills?: Array<string>;
 };
 
-export type CommentsControllerGetCommentsSortItem = {
-    property: 'createdAt' | 'authorName';
-    direction: 'asc' | 'desc';
-};
-
-export type CommentsControllerGetCommentsSortArray = Array<CommentsControllerGetCommentsSortItem>;
-
-export type CommentsControllerGetCommentsFilterItem = {
-    property: 'content';
-    rule: 'eq' | 'neq' | 'gt' | 'gte' | 'lt' | 'lte' | 'like' | 'nlike' | 'in' | 'nin' | 'isnull' | 'isnotnull';
-    value?: string;
-};
-
-export type CommentsControllerGetCommentsFilterArray = Array<CommentsControllerGetCommentsFilterItem>;
-
-export type CommentsControllerGetCommentRepliesSortItem = {
-    property: 'createdAt' | 'authorName';
-    direction: 'asc' | 'desc';
-};
-
-export type CommentsControllerGetCommentRepliesSortArray = Array<CommentsControllerGetCommentRepliesSortItem>;
-
-export type PostControllerGetUserPostsSortItem = {
-    property: 'title' | 'createdAt';
-    direction: 'asc' | 'desc';
-};
-
-export type PostControllerGetUserPostsSortArray = Array<PostControllerGetUserPostsSortItem>;
-
-export type PostControllerGetUserPostsFilterItem = {
-    property: 'title' | 'tag';
-    rule: 'eq' | 'neq' | 'gt' | 'gte' | 'lt' | 'lte' | 'like' | 'nlike' | 'in' | 'nin' | 'isnull' | 'isnotnull';
-    value?: string;
-};
-
-export type PostControllerGetUserPostsFilterArray = Array<PostControllerGetUserPostsFilterItem>;
-
-export type PublicPostControllerGetPostsSortItem = {
-    property: 'title' | 'createdAt';
-    direction: 'asc' | 'desc';
-};
-
-export type PublicPostControllerGetPostsSortArray = Array<PublicPostControllerGetPostsSortItem>;
-
-export type PublicPostControllerGetPostsFilterItem = {
-    property: 'title' | 'tag';
-    rule: 'eq' | 'neq' | 'gt' | 'gte' | 'lt' | 'lte' | 'like' | 'nlike' | 'in' | 'nin' | 'isnull' | 'isnotnull';
-    value?: string;
-};
-
-export type PublicPostControllerGetPostsFilterArray = Array<PublicPostControllerGetPostsFilterItem>;
-
-export type PublicAuthorControllerGetAuthorPostsSortItem = {
-    property: 'title' | 'createdAt';
-    direction: 'asc' | 'desc';
-};
-
-export type PublicAuthorControllerGetAuthorPostsSortArray = Array<PublicAuthorControllerGetAuthorPostsSortItem>;
-
 export type AppControllerGetHelloData = {
     body?: never;
     path?: never;
@@ -872,15 +797,20 @@ export type CommentsControllerGetCommentsData = {
          */
         pageSize?: number;
         /**
-         * Schema for sorting items
+         * Sort order. The first item sorts first.
          */
-        sort?: CommentsControllerGetCommentsSortArray;
+        sort?: Array<{
+            property: 'createdAt' | 'authorName';
+            direction: 'asc' | 'desc';
+        }>;
         /**
-         * Filtering query string, in the format of "property:rule[:value];property:rule[:value];..."
-         * Available rules: eq, neq, gt, gte, lt, lte, like, nlike, in, nin, isnull, isnotnull
-         * Available properties: content
+         * Filters. All of them must match.
          */
-        filter?: CommentsControllerGetCommentsFilterArray;
+        filter?: Array<{
+            property: 'content';
+            rule: 'eq' | 'neq' | 'gt' | 'gte' | 'lt' | 'lte' | 'like' | 'nlike' | 'in' | 'nin' | 'isnull' | 'isnotnull';
+            value?: string;
+        }>;
     };
     url: '/api/posts/{postSlug}/comments';
 };
@@ -980,9 +910,12 @@ export type CommentsControllerGetCommentRepliesData = {
          */
         pageSize?: number;
         /**
-         * Schema for sorting items
+         * Sort order. The first item sorts first.
          */
-        sort?: CommentsControllerGetCommentRepliesSortArray;
+        sort?: Array<{
+            property: 'createdAt' | 'authorName';
+            direction: 'asc' | 'desc';
+        }>;
     };
     url: '/api/posts/{postSlug}/comments/{commentId}/replies';
 };
@@ -1006,15 +939,20 @@ export type PostControllerGetUserPostsData = {
          */
         pageSize?: number;
         /**
-         * Schema for sorting items
+         * Sort order. The first item sorts first.
          */
-        sort?: PostControllerGetUserPostsSortArray;
+        sort?: Array<{
+            property: 'createdAt' | 'publishedAt';
+            direction: 'asc' | 'desc';
+        }>;
         /**
-         * Filtering query string, in the format of "property:rule[:value];property:rule[:value];..."
-         * Available rules: eq, neq, gt, gte, lt, lte, like, nlike, in, nin, isnull, isnotnull
-         * Available properties: title, tag
+         * Filters. All of them must match.
          */
-        filter?: PostControllerGetUserPostsFilterArray;
+        filter?: Array<{
+            property: 'title' | 'tag';
+            rule: 'eq' | 'neq' | 'gt' | 'gte' | 'lt' | 'lte' | 'like' | 'nlike' | 'in' | 'nin' | 'isnull' | 'isnotnull';
+            value?: string;
+        }>;
     };
     url: '/api/admin/posts';
 };
@@ -1234,15 +1172,20 @@ export type PublicPostControllerGetPostsData = {
          */
         pageSize?: number;
         /**
-         * Schema for sorting items
+         * Sort order. The first item sorts first.
          */
-        sort?: PublicPostControllerGetPostsSortArray;
+        sort?: Array<{
+            property: 'createdAt' | 'publishedAt';
+            direction: 'asc' | 'desc';
+        }>;
         /**
-         * Filtering query string, in the format of "property:rule[:value];property:rule[:value];..."
-         * Available rules: eq, neq, gt, gte, lt, lte, like, nlike, in, nin, isnull, isnotnull
-         * Available properties: title, tag
+         * Filters. All of them must match.
          */
-        filter?: PublicPostControllerGetPostsFilterArray;
+        filter?: Array<{
+            property: 'title' | 'tag';
+            rule: 'eq' | 'neq' | 'gt' | 'gte' | 'lt' | 'lte' | 'like' | 'nlike' | 'in' | 'nin' | 'isnull' | 'isnotnull';
+            value?: string;
+        }>;
     };
     url: '/api/public/posts';
 };
@@ -1283,9 +1226,12 @@ export type PublicAuthorControllerGetAuthorPostsData = {
          */
         pageSize?: number;
         /**
-         * Schema for sorting items
+         * Sort order. The first item sorts first.
          */
-        sort?: PublicAuthorControllerGetAuthorPostsSortArray;
+        sort?: Array<{
+            property: 'createdAt' | 'publishedAt';
+            direction: 'asc' | 'desc';
+        }>;
     };
     url: '/api/public/authors/{slug}/posts';
 };

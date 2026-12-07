@@ -1,59 +1,19 @@
 import { z } from 'zod'
-import { queryItemsSchema } from './openapi'
+import { jsonQuery } from './json-query'
 
-export const sortDirectionSchema = z.enum(['asc', 'desc'], {
-  error: () => ({
-    message: 'Invalid sort direction. Use either "asc" or "desc"',
-  }),
-})
-
-export function SortingSchema<T extends readonly [string, ...string[]]>(enabledKeys: T) {
-  return z
-    .object({
-      property: z.enum(enabledKeys),
-      direction: sortDirectionSchema,
-    })
-    .meta({
-      title: 'SortingSchema',
-      description: 'Schema for sorting items',
-    })
-}
-
-export function SortingStringSchema<T extends readonly [string, ...string[]]>(enabledKeys: T) {
-  return z
-    .string()
-    .regex(/^[^:]+(?::(asc|desc))?$/, 'Invalid sort format. Expected format: property[:asc|desc]')
-    .transform((val) => {
-      const [property, direction = 'asc'] = val.split(':')
-      return {
-        property,
-        direction: direction as z.infer<typeof sortDirectionSchema>,
-      }
-    })
-    .pipe(SortingSchema(enabledKeys))
-    .meta({
-      title: 'SortingStringSchema',
-      description: 'Schema for sorting items',
-    })
-}
-
-export function createSortingQueryStringSchema<T extends readonly [string, ...string[]]>(
-  enabledKeys: T,
-) {
-  return z
-    .string()
-    .transform((val) => val?.split(',').map((s) => s.trim()))
-    .pipe(z.array(SortingStringSchema(enabledKeys)))
+/**
+ * `sort` query parameter: a list of `{ property, direction }`, the first one sorts first.
+ * Sent as JSON: `?sort=[{"property":"createdAt","direction":"desc"}]`.
+ */
+export function createSortingQuerySchema<T extends readonly [string, ...string[]]>(enabledKeys: T) {
+  return jsonQuery(
+    z.array(
+      z.object({
+        property: z.enum(enabledKeys),
+        direction: z.enum(['asc', 'desc']),
+      }),
+    ),
+  )
     .optional()
-    .meta({
-      title: 'SortingQueryStringSchema',
-      description: 'Schema for sorting items',
-      example: 'name:asc,age:desc',
-      // The generated client types `sort` as an array of items and joins it back into this string.
-      override: {
-        type: 'string',
-        format: 'sort',
-        items: queryItemsSchema(SortingSchema(enabledKeys)),
-      },
-    })
+    .meta({ description: 'Sort order. The first item sorts first.' })
 }

@@ -1,11 +1,12 @@
 import type { FilterQuery } from '@mikro-orm/core'
 import { MediaService } from '../../media/media.service'
-import type {
-  CreatePostInput,
-  PostFiltering,
-  PostPagination,
-  PostSorting,
-  UpdatePostInput,
+import {
+  type CreatePostInput,
+  enabledPostSortingKey,
+  type PostFiltering,
+  type PostPagination,
+  type PostSorting,
+  type UpdatePostInput,
 } from './contracts/posts.contract'
 import { EntityManager, raw } from '@mikro-orm/core'
 import { Injectable, NotFoundException } from '@nestjs/common'
@@ -248,7 +249,7 @@ export class PostService {
     const where: FilterQuery<Post> = { user: userId }
     const orderBy = buildOrderBy({
       sort,
-      allowedProperties: ['createdAt'] as const,
+      allowedProperties: enabledPostSortingKey,
       defaultProperty: 'createdAt',
     })
 
@@ -311,7 +312,7 @@ export class PostService {
     const where: FilterQuery<Post> = { publishedAt: { $ne: null } }
     const orderBy = buildOrderBy({
       sort,
-      allowedProperties: ['publishedAt', 'createdAt'] as const,
+      allowedProperties: enabledPostSortingKey,
       defaultProperty: 'publishedAt',
       stableProperty: 'createdAt',
     })
@@ -354,7 +355,7 @@ export class PostService {
 
     const orderBy = buildOrderBy({
       sort,
-      allowedProperties: ['publishedAt', 'createdAt'] as const,
+      allowedProperties: enabledPostSortingKey,
       defaultProperty: 'publishedAt',
       stableProperty: 'createdAt',
     })
