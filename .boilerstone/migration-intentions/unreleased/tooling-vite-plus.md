@@ -48,8 +48,8 @@ lefthook stays the only hook manager. Vite+ documents only a pre-commit hook, an
    Move their content into the `lint` and `fmt` blocks of the root `vite.config.ts`, keep the project's own rules and ignore patterns, then delete both files. Add the `options` (`typeAware`, `typeCheck`) and the rules turned off in the staged file.
    Done when: both files are gone and `pnpm check` reports 0 errors.
 5. **Scripts and hooks** — signal: the root `package.json` still has `lint`, `fmt:check` or `typecheck`, or `lefthook.yml` runs `oxfmt` or `pnpm typecheck`.
-   Align the root scripts, the web apps' `typegen` script and `lefthook.yml` with the staged reference. Remove every package's `typecheck` script.
-   Done when: `pnpm check` passes and a pre-push runs `vp run --cache check`.
+   Align the root scripts, the web apps' `typegen` script and `lefthook.yml` with the staged reference. Remove every package's `typecheck` script. Knip does not follow scripts run with `vpx`, so add `scripts/*.ts` to the `entry` of the root workspace in `knip.json`, as in the staged file.
+   Done when: `pnpm check` passes, a pre-push runs `vp run --cache check`, and `pnpm knip` reports no root script as an unused file.
 6. **CI and editors** — signal: `.github/workflows/ci.yml` runs `pnpm lint`, `pnpm fmt:check` or `typecheck`.
    Replace them with the single `check` job of the staged workflow. If branch protection requires `Lint` or `Type Check`, require `Check` instead. Align `.vscode/` and `.zed/settings.json`.
    Done when: CI is green on the migration branch.
@@ -68,6 +68,7 @@ lefthook stays the only hook manager. Vite+ documents only a pre-commit hook, an
 - `package.json` — **adapt**
 - `pnpm-workspace.yaml` — **adapt**
 - `lefthook.yml` — **adapt**
+- `knip.json` — **adapt**
 - `.github/workflows/ci.yml` — **adapt**
 - `apps/api/vite.config.ts` — **adapt**
 - `apps/api/package.json` — **adapt**

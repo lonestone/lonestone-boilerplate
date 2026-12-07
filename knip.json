@@ -14,6 +14,7 @@
   },
   "workspaces": {
     ".": {
+      "entry": ["scripts/*.ts"],
       "ignore": [".worktrees/**"],
       "ignoreBinaries": ["docker-compose"]
     },
@@ -42,9 +43,7 @@
         "test",
         "kysely",
         "@better-fetch/fetch",
-        "better-call",
-        "@nestjs/cli",
-        "@nestjs/schematics"
+        "better-call"
       ]
     },
     "apps/web-spa": {
