@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { BOILERPLATE_REMOTE } from './boilerplate-core.js'
+import { BOILERPLATE_REMOTE } from './boilerplate-core'
 
 interface AppliedIntention {
   id: string

@@ -5,13 +5,12 @@ import type {
   ReferencePathDeclaration,
   ReleaseInfo,
   UpgradePath,
-} from './boilerplate-core.js'
-import type { TrackingState } from './tracking-state.js'
+} from './boilerplate-core'
+import type { TrackingState } from './tracking-state'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import process from 'node:process'
 import { createInterface } from 'node:readline/promises'
-import { fileURLToPath } from 'node:url'
 import {
   BOILERPLATE_REMOTE,
   CLI_PACKAGE_NAME,
@@ -31,16 +30,14 @@ import {
   promoteUnreleasedIntentions,
   readOptionValue,
   resolveTargetVersion,
-} from './boilerplate-core.js'
+} from './boilerplate-core'
 import {
   isBoilerplateMaintainerCheckout,
   stripBoilerstoneProducerArtifacts,
   stripProducerOnlyBlocks,
-} from './generate.js'
-import { colorize, isolatedGitEnv, movePath, runFileSync } from './utils.js'
-import { trackingState } from './tracking-state.js'
-
-const __filename = fileURLToPath(import.meta.url)
+} from './generate'
+import { colorize, isolatedGitEnv, movePath, runFileSync } from './utils'
+import { trackingState } from './tracking-state'
 
 function resolveDefaultProjectRoot(): string {
   let dir = process.cwd()
@@ -2352,12 +2349,6 @@ export async function runBoilerplateCli(args = process.argv.slice(2)): Promise<v
     )
     process.exit(1)
   }
-}
-
-// Run only when invoked as a script, so tests can import the helpers below
-const isDirectExecution = process.argv[1] ? resolve(process.argv[1]) === __filename : false
-if (isDirectExecution) {
-  runBoilerplateCli()
 }
 
 export {

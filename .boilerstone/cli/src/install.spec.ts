@@ -15,7 +15,7 @@ import { delimiter, dirname, join, resolve } from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vite-plus/test'
-import { isWindows } from './utils.js'
+import { isWindows } from './utils'
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../..')
 const cliBin = join(projectRoot, '.boilerstone/cli/bin/boilerstone-cli.mjs')

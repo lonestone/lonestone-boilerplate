@@ -34,9 +34,9 @@ import {
   parseAppsOption,
   WEB_APPS,
   type WebApp,
-} from '../src/apps.js'
-import { DOCS_DEPLOY_WORKFLOW, generateProject } from '../src/generate.js'
-import { isolatedGitEnv } from '../src/utils.js'
+} from '../src/apps'
+import { DOCS_DEPLOY_WORKFLOW, generateProject } from '../src/generate'
+import { isolatedGitEnv } from '../src/utils'
 
 const PROJECT_NAME = 'combo-app'
 const repoRoot = fileURLToPath(new URL('../../../', import.meta.url))

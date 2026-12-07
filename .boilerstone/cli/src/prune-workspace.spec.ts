@@ -12,8 +12,8 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, describe, expect, it } from 'vite-plus/test'
-import type { WebApp } from './apps.js'
-import { pruneWorkspace } from './prune-workspace.js'
+import type { WebApp } from './apps'
+import { pruneWorkspace } from './prune-workspace'
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../..')
 const temporaryRoots: string[] = []

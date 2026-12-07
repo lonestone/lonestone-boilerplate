@@ -1,9 +1,9 @@
 import process from 'node:process'
-import { CLI_BIN_NAME, CLI_PACKAGE_NAME } from './boilerplate-core.js'
-import { runBoilerplateCli } from './boilerplate.js'
-import { runInstaller, printInstallerUsage } from './install.js'
-import { runSetup } from './setup.js'
-import { colorize, getCliVersion } from './utils.js'
+import { CLI_BIN_NAME, CLI_PACKAGE_NAME } from './boilerplate-core'
+import { runBoilerplateCli } from './boilerplate'
+import { runInstaller, printInstallerUsage } from './install'
+import { runSetup } from './setup'
+import { colorize, getCliVersion } from './utils'
 
 function printRootUsage(): void {
   console.log(`

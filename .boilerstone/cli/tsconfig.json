@@ -2,9 +2,7 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "types": ["node"],
-    "noEmit": true,
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext"
+    "noEmit": true
   },
-  "include": ["src/**/*.ts", "bin/**/*.mjs"]
+  "include": ["src/**/*.ts", "scripts/**/*.ts", "bin/**/*.mjs"]
 }
