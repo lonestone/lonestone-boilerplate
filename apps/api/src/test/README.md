@@ -17,7 +17,7 @@ src/test/
 │   └── test.global-setup.ts    # Container PostgreSQL partagé + base modèle + env variables
 ```
 
-La config Vitest se trouve dans `apps/api/vitest.config.ts` (projets `unit` et `e2e`).
+La config Vitest se trouve dans `apps/api/vite.config.ts` (projets `unit` et `e2e`).
 
 Dans le dossier `src/modules/*/tests/`, vous trouverez les tests pour le module `*`.
 
@@ -44,6 +44,7 @@ pnpm test:cov
 
 Le système utilise :
 - **1 container PostgreSQL partagé** démarré via `globalSetup`. Ses données vivent en mémoire (tmpfs), et Postgres tourne sans durabilité (`fsync`, `synchronous_commit` et `full_page_writes` à `off`) : les données n'ont pas à survivre au run.
+- **1 check migrations/entités** sur une base dédiée (une fois, avant les tests)
 - **1 base modèle** (`test_template`) construite une seule fois par run, par `schema.refresh()`, dans `globalSetup`
 - **1 base de données par worker Vitest** (`test_worker_<n>`), copiée une fois depuis la base modèle (`CREATE DATABASE … TEMPLATE`). Avant chaque test e2e, `createTestOrm` vide toutes ses tables : chaque test part de tables vides
 - **`isolate: false`** sur le projet e2e : un worker garde les modules de l'app chargés d'un fichier au suivant. Un fichier e2e ne doit pas laisser derrière lui de `vi.mock`, de fausses horloges ni de `process.env` modifié

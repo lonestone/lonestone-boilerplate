@@ -1,10 +1,8 @@
-import {
-  ZodSerializationExceptionFilter,
-  ZodValidationExceptionFilter,
-} from '@lonestone/nzoth/server'
-import { NestFactory } from '@nestjs/core'
+import { StandardSchemaSerializerInterceptor, StandardSchemaValidationPipe } from '@nestjs/common'
+import { NestFactory, Reflector } from '@nestjs/core'
+import type { NestExpressApplication } from '@nestjs/platform-express'
 import { apiReference } from '@scalar/nestjs-api-reference'
-import * as express from 'express'
+import express from 'express'
 import { Logger, LoggerErrorInterceptor } from 'nestjs-pino'
 import { AppModule } from './app.module'
 import { config } from './config/env.config'
@@ -12,24 +10,33 @@ import { initialiazeTelemetry } from './instrument'
 import { API_PREFIX, createApiOpenApiDocument } from './openapi'
 
 async function bootstrap() {
-  // Initialize telemetry
-  initialiazeTelemetry()
+  // Initialize telemetry once: in dev, vite-node re-runs this file in the same process
+  // on every change, and Sentry and OpenTelemetry register global state.
+  if (!import.meta.hot?.data.telemetryInitialized) {
+    initialiazeTelemetry()
+    if (import.meta.hot) import.meta.hot.data.telemetryInitialized = true
+  }
 
   // bodyParser must be false so Better Auth (@thallesp/nestjs-better-auth) can
   // handle the raw body on /api/auth and re-add JSON parsers for other routes.
-  const app = await NestFactory.create(AppModule, {
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     bodyParser: false,
   })
+  // Free the port and the database pool before vite-node re-runs this file.
+  import.meta.hot?.on('vite:beforeFullReload', () => app.close())
+  // Express 5's default query parser does not expand nested keys.
+  app.set('query parser', 'extended')
 
   // Use Pino logger
   app.useLogger(app.get(Logger))
 
   // Adding error details to the logs
   // https://github.com/iamolegga/nestjs-pino?tab=readme-ov-file#expose-stack-trace-and-error-class-in-err-property
-  app.useGlobalInterceptors(new LoggerErrorInterceptor())
-
-  // Registering custom exception filter for the Nzoth package
-  app.useGlobalFilters(new ZodValidationExceptionFilter(), new ZodSerializationExceptionFilter())
+  app.useGlobalInterceptors(
+    new LoggerErrorInterceptor(),
+    new StandardSchemaSerializerInterceptor(app.get(Reflector)),
+  )
+  app.useGlobalPipes(new StandardSchemaValidationPipe())
 
   // Stripe webhooks need the raw body for signature verification.
   // AuthModule enables req.rawBody via bodyParser.rawBody; this early middleware

@@ -65,6 +65,8 @@ One PostgreSQL container serves the whole test run. `src/test/setup/test.global-
 
 The global setup then builds a template database once, with `orm.schema.refresh()`. You don't have to do anything when you add an entity: the template is rebuilt from the entities on every run.
 
+The global setup also applies all **source** migrations once, on a dedicated database (`orm.migrator.up()`), and calls `orm.migrator.checkSchema()` against `snapshot.json`. If the entities have drifted from that snapshot, `pnpm test` fails before the first test. This check does not run the compiled migrations in `dist/`.
+
 Each e2e test starts from empty tables:
 
 - Each Vitest worker copies the template once, with `CREATE DATABASE … TEMPLATE`, into its own database (`test_worker_<n>`). A worker runs its tests one at a time, so no two tests share a database at the same moment.

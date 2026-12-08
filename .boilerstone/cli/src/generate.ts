@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { extname, join } from 'node:path'
-import type { WebApp } from './apps.js'
+import type { WebApp } from './apps'
 import {
   BOILERPLATE_REMOTE,
   CLI_PACKAGE_NAME,
@@ -8,10 +8,10 @@ import {
   PRODUCER_ARTIFACTS,
   TEMPLATE_ROCK_SCRIPT_COMMAND,
   wireGeneratedPackageJson,
-} from './boilerplate-core.js'
-import { pruneWorkspace } from './prune-workspace.js'
-import { trackingState } from './tracking-state.js'
-import { colorize, isolatedGitEnv, runFileSync } from './utils.js'
+} from './boilerplate-core'
+import { pruneWorkspace } from './prune-workspace'
+import { trackingState } from './tracking-state'
+import { colorize, isolatedGitEnv, runFileSync } from './utils'
 
 const TEMPLATE_SCOPE = '@boilerstone'
 
