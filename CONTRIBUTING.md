@@ -26,6 +26,10 @@ This repository squash-merges every pull request. GitHub is configured so the sq
 
 That makes the title and description the future history. Reviewers: read them as the `git log` entry that will land, and request wording changes the same way you request code changes.
 
+### Updating a branch
+
+Do not rebase a pull request branch. To bring in the latest `main`, run `git merge origin/main`. The squash merge and release-please only read the pull request title and description, so a branch's own history never reaches `main`. A rebase would only add a force-push, and anyone else on the branch would lose their work. A pull request built on another one does the same once that one has landed, then targets `main`.
+
 ### Title
 
 The title becomes the squash subject. Write it as `type(scope): description`, with a scope from `commitlint.config.ts`. Keep it accurate from the first draft. CI lints it on every update, including drafts.
