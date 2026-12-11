@@ -24,12 +24,6 @@ Two kinds of tests are worth writing. Keep them few: one test per behaviour, not
 
 ## Launching tests
 
-Run every test:
-
-```bash
-pnpm test
-```
-
 Run only the tests that your branch can affect:
 
 ```bash
@@ -50,8 +44,10 @@ cd apps/api && pnpm test:watch
 ### When to run what
 
 - While you work, run `pnpm test:changed`. It keeps each run short.
-- Before you open a pull request, or before you call it ready to merge, run `pnpm test` once.
-- The CI always runs every test.
+- Do not run `pnpm test` on your machine. It runs every suite, and several tasks doing it at once overload the machine.
+- The CI runs every suite, once, on the pull request. It does not run again on `main` after the merge.
+- Before you merge, check that the pull request is up to date with `main`. Update the branch if it is not. GitHub cannot require it on a free account, and no CI run on `main` will catch it afterwards.
+- The Release PR skips the two heavy suites (the tests and the init combos): its content already ran in the pull requests merged before it.
 
 :::note
 If you want to know more about testing in NestJS, you can read the [NestJS testing documentation](https://docs.nestjs.com/fundamentals/testing).

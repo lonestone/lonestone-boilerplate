@@ -6,7 +6,7 @@ This folder contains the GitHub Actions workflows for the Lonestone project.
 
 ### CI (Continuous Integration)
 
-The CI workflow (`workflows/ci.yml`) runs on every push to `main`, and on pull requests targeting `main`.
+The CI workflow (`workflows/ci.yml`) runs on pull requests targeting `main`. It does not run on `main` after a merge: before you merge, check that the pull request is up to date with `main`.
 
 It includes the following jobs:
 

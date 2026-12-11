@@ -27,9 +27,6 @@ Dans le dossier `src/modules/*/tests/`, vous trouverez les tests pour le module 
 ## Commandes
 
 ```bash
-# Tous les tests
-pnpm test
-
 # Seulement les tests que la branche peut toucher (voir le guide api-testing, « When to run what »)
 pnpm test:changed
 

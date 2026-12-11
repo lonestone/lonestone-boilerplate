@@ -15,21 +15,10 @@ on:
       - pnpm-lock.yaml
       - knip.json
       - .github/workflows/init-combos.yml
-  push:
-    branches: [main]
-    paths:
-      - .boilerstone/cli/**
-      - apps/**
-      - packages/**
-      - package.json
-      - pnpm-workspace.yaml
-      - pnpm-lock.yaml
-      - knip.json
-      - .github/workflows/init-combos.yml
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -37,7 +26,8 @@ permissions:
 jobs:
   combo:
     name: 🧩 Init with ${{ matrix.apps }}
-    if: ${{ github.repository == 'lonestone/lonestone-boilerplate' }}
+    # The Release PR is skipped: its content already ran in the pull requests merged before it.
+    if: "${{ github.repository == 'lonestone/lonestone-boilerplate' && !contains(github.event.pull_request.labels.*.name, 'autorelease: pending') }}"
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:

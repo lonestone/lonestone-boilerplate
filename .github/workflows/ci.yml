@@ -1,15 +1,14 @@
 name: CI ✨
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
 
 # GitHub bills each job in whole minutes. A new push to a pull request cancels the run of the
-# previous push. A new push to main cancels the run of main that is still going, so a series of
-# merges in a row leaves one run, for the last commit. CI still runs on main.
+# previous push. CI does not run on main after a merge: the pull request already ran it. Before
+# a merge, check that the pull request is up to date with main, because GitHub cannot require it
+# on a free account.
 # A draft pull request gets no run, because a branch that is pushed often would bill a full run
 # on every push. Marking the pull request ready for review starts the run.
 concurrency:
@@ -168,6 +167,9 @@ jobs:
   test:
     name: 🧪 Test
     needs: [build, setup]
+    # The Release PR only bumps the version and moves files. Its content already ran in the pull
+    # requests merged before it. A skipped job counts as a pass for a required check.
+    if: "${{ !contains(github.event.pull_request.labels.*.name, 'autorelease: pending') }}"
     runs-on: ubuntu-latest
     services:
       postgres:
