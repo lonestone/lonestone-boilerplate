@@ -167,9 +167,6 @@ jobs:
   test:
     name: 🧪 Test
     needs: [build, setup]
-    # The Release PR only bumps the version and moves files. Its content already ran in the pull
-    # requests merged before it. A skipped job counts as a pass for a required check.
-    if: "${{ !contains(github.event.pull_request.labels.*.name, 'autorelease: pending') }}"
     runs-on: ubuntu-latest
     services:
       postgres:

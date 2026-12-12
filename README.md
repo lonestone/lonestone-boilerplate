@@ -190,7 +190,7 @@ The project uses Docker Compose to provide the following services:
 
 ### Tests
 
-- **Run the tests your branch can affect**: `pnpm test:changed`. The full suites run in the CI, on the pull request, not on your machine.
+- **Run tests**: `pnpm test:changed`. See "When to run what" in the API testing guide.
 
 ## 💻 Development
 
