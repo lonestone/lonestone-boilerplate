@@ -48,12 +48,12 @@ jobs:
           echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
 
       - name: 📦 Setup pnpm cache
-        uses: actions/cache@v3
+        uses: actions/cache@v4
         with:
           path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          key: ${{ runner.os }}-${{ runner.arch }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
           restore-keys: |
-            ${{ runner.os }}-pnpm-store-
+            ${{ runner.os }}-${{ runner.arch }}-pnpm-store-
 
       - name: 🔍 Check Peer dependencies
         run: pnpm install --resolution-only --no-frozen-lockfile
@@ -62,27 +62,43 @@ jobs:
         run: pnpm install
 
       - name: 💾 Cache workspace
-        uses: actions/cache@v3
+        uses: actions/cache@v4
         with:
           path: .
-          key: workspace-${{ github.sha }}
+          key: workspace-${{ runner.arch }}-${{ github.sha }}
 
   lint:
     name: 🧹 Lint
     needs: [setup]
     runs-on: ubuntu-latest
     steps:
+      # The workspace (node_modules included) is cached by an earlier job. Its native binaries only
+      # run on the architecture that built them, so the key carries runner.arch. A job on another
+      # architecture than that job (possible on self-hosted pools mixing x64 and arm64) finds no
+      # cache and rebuilds the workspace itself. On GitHub-hosted runners the cache always hits.
       - name: 📂 Restore workspace
-        uses: actions/cache@v3
+        id: workspace
+        uses: actions/cache@v4
         with:
           path: .
-          key: workspace-${{ github.sha }}
+          key: workspace-${{ runner.arch }}-${{ github.sha }}
+
+      - name: 📥 Checkout repository (no cache for this architecture)
+        if: steps.workspace.outputs.cache-hit != 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
 
       - name: 🔧 Setup Node.js and pnpm
         uses: ./.github/actions/setup-node-pnpm
         with:
           node-version: ${{ needs.setup.outputs.node-version }}
           pnpm-version: ${{ needs.setup.outputs.pnpm-version }}
+
+      - name: 📚 Install dependencies (no cache for this architecture)
+        if: steps.workspace.outputs.cache-hit != 'true'
+        run: pnpm install --frozen-lockfile
 
       - name: 🔍 Run linter
         run: pnpm lint
@@ -101,17 +117,33 @@ jobs:
     needs: [setup]
     runs-on: ubuntu-latest
     steps:
+      # The workspace (node_modules included) is cached by an earlier job. Its native binaries only
+      # run on the architecture that built them, so the key carries runner.arch. A job on another
+      # architecture than that job (possible on self-hosted pools mixing x64 and arm64) finds no
+      # cache and rebuilds the workspace itself. On GitHub-hosted runners the cache always hits.
       - name: 📂 Restore workspace
-        uses: actions/cache@v3
+        id: workspace
+        uses: actions/cache@v4
         with:
           path: .
-          key: workspace-${{ github.sha }}
+          key: workspace-${{ runner.arch }}-${{ github.sha }}
+
+      - name: 📥 Checkout repository (no cache for this architecture)
+        if: steps.workspace.outputs.cache-hit != 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
 
       - name: 🔧 Setup Node.js and pnpm
         uses: ./.github/actions/setup-node-pnpm
         with:
           node-version: ${{ needs.setup.outputs.node-version }}
           pnpm-version: ${{ needs.setup.outputs.pnpm-version }}
+
+      - name: 📚 Install dependencies (no cache for this architecture)
+        if: steps.workspace.outputs.cache-hit != 'true'
+        run: pnpm install --frozen-lockfile
 
       - name: ✂️ Run knip
         run: pnpm knip
@@ -121,17 +153,33 @@ jobs:
     needs: [lint, setup]
     runs-on: ubuntu-latest
     steps:
+      # The workspace (node_modules included) is cached by an earlier job. Its native binaries only
+      # run on the architecture that built them, so the key carries runner.arch. A job on another
+      # architecture than that job (possible on self-hosted pools mixing x64 and arm64) finds no
+      # cache and rebuilds the workspace itself. On GitHub-hosted runners the cache always hits.
       - name: 📂 Restore workspace
-        uses: actions/cache@v3
+        id: workspace
+        uses: actions/cache@v4
         with:
           path: .
-          key: workspace-${{ github.sha }}
+          key: workspace-${{ runner.arch }}-${{ github.sha }}
+
+      - name: 📥 Checkout repository (no cache for this architecture)
+        if: steps.workspace.outputs.cache-hit != 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
 
       - name: 🔧 Setup Node.js and pnpm
         uses: ./.github/actions/setup-node-pnpm
         with:
           node-version: ${{ needs.setup.outputs.node-version }}
           pnpm-version: ${{ needs.setup.outputs.pnpm-version }}
+
+      - name: 📚 Install dependencies (no cache for this architecture)
+        if: steps.workspace.outputs.cache-hit != 'true'
+        run: pnpm install --frozen-lockfile
 
       - name: 🔨 Build packages
         env:
@@ -140,27 +188,50 @@ jobs:
         run: pnpm -r build
 
       - name: 💾 Cache built workspace
-        uses: actions/cache@v3
+        uses: actions/cache@v4
         with:
           path: .
-          key: workspace-built-${{ github.sha }}
+          key: workspace-built-${{ runner.arch }}-${{ github.sha }}
 
   typecheck:
     name: 🔎 Type Check
     needs: [build, setup]
     runs-on: ubuntu-latest
     steps:
+      # The workspace (node_modules included) is cached by an earlier job. Its native binaries only
+      # run on the architecture that built them, so the key carries runner.arch. A job on another
+      # architecture than that job (possible on self-hosted pools mixing x64 and arm64) finds no
+      # cache and rebuilds the workspace itself. On GitHub-hosted runners the cache always hits.
       - name: 📂 Restore built workspace
-        uses: actions/cache@v3
+        id: workspace
+        uses: actions/cache@v4
         with:
           path: .
-          key: workspace-built-${{ github.sha }}
+          key: workspace-built-${{ runner.arch }}-${{ github.sha }}
+
+      - name: 📥 Checkout repository (no cache for this architecture)
+        if: steps.workspace.outputs.cache-hit != 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
 
       - name: 🔧 Setup Node.js and pnpm
         uses: ./.github/actions/setup-node-pnpm
         with:
           node-version: ${{ needs.setup.outputs.node-version }}
           pnpm-version: ${{ needs.setup.outputs.pnpm-version }}
+
+      - name: 📚 Install dependencies (no cache for this architecture)
+        if: steps.workspace.outputs.cache-hit != 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: 🔨 Build packages (no cache for this architecture)
+        if: steps.workspace.outputs.cache-hit != 'true'
+        env:
+          NODE_ENV: production
+          CI: true
+        run: pnpm -r build
 
       - name: 📋 Type check
         run: pnpm -r run typecheck
@@ -185,17 +256,40 @@ jobs:
           --health-retries 5
 
     steps:
+      # The workspace (node_modules included) is cached by an earlier job. Its native binaries only
+      # run on the architecture that built them, so the key carries runner.arch. A job on another
+      # architecture than that job (possible on self-hosted pools mixing x64 and arm64) finds no
+      # cache and rebuilds the workspace itself. On GitHub-hosted runners the cache always hits.
       - name: 📂 Restore built workspace
-        uses: actions/cache@v3
+        id: workspace
+        uses: actions/cache@v4
         with:
           path: .
-          key: workspace-built-${{ github.sha }}
+          key: workspace-built-${{ runner.arch }}-${{ github.sha }}
+
+      - name: 📥 Checkout repository (no cache for this architecture)
+        if: steps.workspace.outputs.cache-hit != 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
 
       - name: 🔧 Setup Node.js and pnpm
         uses: ./.github/actions/setup-node-pnpm
         with:
           node-version: ${{ needs.setup.outputs.node-version }}
           pnpm-version: ${{ needs.setup.outputs.pnpm-version }}
+
+      - name: 📚 Install dependencies (no cache for this architecture)
+        if: steps.workspace.outputs.cache-hit != 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: 🔨 Build packages (no cache for this architecture)
+        if: steps.workspace.outputs.cache-hit != 'true'
+        env:
+          NODE_ENV: production
+          CI: true
+        run: pnpm -r build
 
       # boilerstone:producer-only:begin
       # Before the initial release tag exists, the boilerstone tests need a
