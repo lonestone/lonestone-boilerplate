@@ -30,14 +30,18 @@ GitHub cannot require a pull request to be up to date with `main` on a free acco
 ## Observable Gaps
 
 1. **Local rule** — signal: `rg "pnpm test\b" AGENTS.md` shows an instruction to run the full suite before a pull request.
-   Write the rule in one place, the project's testing guide, section "When to run what": the CI runs every suite once, on the pull request. Locally, run the test files of what you changed. Run the full suite locally only to debug a CI failure, never from several tasks at once. Make `AGENTS.md` and the other docs point to that section instead of repeating it.
+   Write the rule in one place, the project's testing guide, section "When to run what": the CI runs every suite once, on the pull request. Locally, run `pnpm test:changed`. If it reruns a large part of the suite, run only the test files of the module you changed, and leave the rest to the CI. Give the command that runs one test file. Run the full suite locally only to debug a CI failure, never from several tasks at once. Make `AGENTS.md` and the other docs point to that section instead of repeating it.
    Done when: the rule is written once, and no other file asks for a full local run.
 
-2. **No CI on main** — signal: `rg "branches: \[main\]" -B1 .github/workflows/ci.yml` shows a `push` trigger.
+2. **Hidden test results** — signal: the `test:changed` script of `apps/api/package.json` has no `--reporter`.
+   Add `--reporter=default`. Since 4.1, Vitest hides the files that pass when it detects an AI agent, so the agent cannot see what ran.
+   Done when: `pnpm test:changed` run by an agent lists each test file it ran.
+
+3. **No CI on main** — signal: `rg "branches: \[main\]" -B1 .github/workflows/ci.yml` shows a `push` trigger.
    Remove the `push` trigger of `ci.yml`, and of any other workflow that runs tests or checks. Keep `pull_request`. Keep the workflows that publish, deploy or build images on `main`. Update the `concurrency` group and its comment: only pull requests remain.
    Done when: `rg "^  push:" .github/workflows/ci.yml` returns nothing.
 
-3. **Merge rule** — signal: the contributing guide does not tell the merger to check that the pull request is up to date with `main`.
+4. **Merge rule** — signal: the contributing guide does not tell the merger to check that the pull request is up to date with `main`.
    Add the rule where the project explains how to merge: before a merge, check that the pull request is up to date with `main`, and update the branch if it is not.
    Done when: the project's testing guide or contributing guide says so.
 
@@ -51,6 +55,7 @@ GitHub cannot require a pull request to be up to date with `main` on a free acco
 
 - `.github/workflows/ci.yml` — **adapt**
 - `AGENTS.md` — **adapt**
+- `apps/api/package.json` — **adapt**
 - `apps/documentation/src/content/docs/guides/api-testing.mdx` — **adapt**
 
 ## Validation
