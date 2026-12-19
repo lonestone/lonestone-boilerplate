@@ -23,7 +23,7 @@
     "openapi:export": "dotenvx run -f .env -f .env.example --ignore=MISSING_ENV_FILE --quiet -- node -r @swc-node/register src/openapi-export.ts",
     "auth:generate": "auth generate --config src/modules/auth/auth.cli.mts --yes",
     "test": "cross-env NODE_ENV=test vitest run --config=vitest.config.ts",
-    "test:changed": "cross-env NODE_ENV=test vitest run --config=vitest.config.ts --changed origin/main",
+    "test:changed": "cross-env NODE_ENV=test vitest run --config=vitest.config.ts --changed origin/main --reporter=default",
     "test:watch": "cross-env NODE_ENV=test vitest --config=vitest.config.ts --watch",
     "typecheck": "tsc --noEmit"
   },

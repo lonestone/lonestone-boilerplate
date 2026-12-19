@@ -190,7 +190,7 @@ The project uses Docker Compose to provide the following services:
 
 ### Tests
 
-- **Run tests**: `pnpm test`
+- **Run tests**: `pnpm test:changed`. See "When to run what" in the API testing guide.
 
 ## 💻 Development
 
