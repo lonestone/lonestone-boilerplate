@@ -27,7 +27,7 @@ MikroORM builds a migration from the difference between the entities and `.snaps
 ## Observable Gaps
 
 1. **Warning script** — signal: no `apps/api/scripts/warn-stale-branch.mts`. Copy it from the reference. If the main branch has another name, change `main` in the two git calls. Done when: `node apps/api/scripts/warn-stale-branch.mts` exits with 0 and prints nothing on an up-to-date branch.
-2. **Package script** — signal: `db:migrate:create` does not start with `node scripts/warn-stale-branch.mts &&`. Add it and keep the rest of the command. Done when: `pnpm --filter=api db:migrate:create` still creates a migration.
+2. **Package script** — signal: `db:migrate:create` does not start with `node scripts/warn-stale-branch.mts &&`. Add it in front, and keep the rest of the command and any other prefix the project has. Done when: `pnpm --filter=api db:migrate:create` still creates a migration.
 
 ## Out of Scope
 

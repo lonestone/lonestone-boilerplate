@@ -1,6 +1,5 @@
 // Warns when the branch is behind origin/main, before a migration is generated.
 // It never blocks: it prints a warning and exits with 0.
-// Offline, outside git, or without an origin/main, it stays silent.
 //
 // Why: MikroORM compares the entities with `.snapshot.json`. If main moved on
 // and the branch did not, the new migration also contains changes from other
@@ -12,6 +11,7 @@ function git(...args: string[]): string {
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'ignore'],
     timeout: 15_000,
+    env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
   }).trim()
 }
 
@@ -31,5 +31,6 @@ try {
     )
   }
 } catch {
-  // Offline, not a git repository, or no origin/main: nothing to say.
+  // Offline, not a git repository, or no origin/main: stay silent.
+  // A failed fetch lands here too, so an old origin/main is never compared.
 }
