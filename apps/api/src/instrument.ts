@@ -14,7 +14,7 @@ function createLangfuseSpanProcessor() {
     publicKey: config.langfuse.publicKey,
     secretKey: config.langfuse.secretKey,
     baseUrl: config.langfuse.host,
-    environment: config.env,
+    environment: config.sentry.environment,
     shouldExportSpan: ({ otelSpan }) =>
       LANGFUSE_INSTRUMENTATION_SCOPES.includes(otelSpan.instrumentationScope.name),
   })
@@ -24,7 +24,7 @@ const sentryConfig: Sentry.NodeOptions = {
   // Uncomment this to enable debug mode (which is REALLY verbose)
   // debug: config.env !== 'production',
 
-  environment: config.env,
+  environment: config.sentry.environment,
   release: config.version,
   dsn: config.sentry.dsn,
 
