@@ -134,6 +134,8 @@ export const config = {
     port: configParsed.data.API_PORT,
   },
   version: getVersion(),
+  // Sent to Sentry and Langfuse, so not under `sentry`.
+  deploymentEnvironment: configParsed.data.SENTRY_ENVIRONMENT || configParsed.data.NODE_ENV,
   betterAuth: {
     secret: configParsed.data.BETTER_AUTH_SECRET,
     trustedOrigins: configParsed.data.TRUSTED_ORIGINS,
@@ -186,7 +188,6 @@ export const config = {
   },
   sentry: {
     dsn: configParsed.data.SENTRY_DSN,
-    environment: configParsed.data.SENTRY_ENVIRONMENT || configParsed.data.NODE_ENV,
     tracesSampleRate: configParsed.data.TRACES_SAMPLE_RATE,
   },
 } as const

@@ -26,10 +26,10 @@ The API gave `NODE_ENV` to Sentry and Langfuse as the environment. A pre-product
 
 ## Observable Gaps
 
-1. **Env schema** — signal: no `SENTRY_ENVIRONMENT` in `apps/api/src/config/env.config.ts`. Add it as an optional string, and expose `config.sentry.environment`, which falls back to `NODE_ENV` when the value is unset or empty. Done when: `pnpm --filter=<api> typecheck` passes and both cases of `env.config.spec.ts` pass.
-2. **Environment sent** — signal: `environment: config.env` in `apps/api/src`. Replace it with `config.sentry.environment` in `instrument.ts` and in `modules/ai/langfuse.service.ts`. Done when: `git grep -n "environment: config.env" apps/api/src` returns nothing.
+1. **Env schema** — signal: no `SENTRY_ENVIRONMENT` in `apps/api/src/config/env.config.ts`. Add it as an optional string, and expose `config.deploymentEnvironment`, which falls back to `NODE_ENV` when the value is unset or empty. Add `env.config.spec.ts` from the reference. Done when: `pnpm --filter=<api> typecheck` passes and both cases of `env.config.spec.ts` pass.
+2. **Environment sent** — signal: `environment: config.env` in `apps/api/src`. Replace it with `config.deploymentEnvironment` in `instrument.ts` and in `modules/ai/langfuse.service.ts`. Done when: `git grep -n "environment: config.env" apps/api/src` returns nothing.
 3. **Example env** — signal: no `SENTRY_ENVIRONMENT` in `apps/api/.env.example`. Add it, empty. Done when: the line is there.
-4. **Deployments** — signal: an environment other than production runs with `NODE_ENV=production`. Ask the human to set `SENTRY_ENVIRONMENT` on it, for example `staging`: lowercase letters, digits, `-` and `_`, 40 characters at most. Done when: the human confirms the variable is set, or says it is not needed.
+4. **Deployments** — signal: an environment other than production runs with `NODE_ENV=production`. Ask the human to set `SENTRY_ENVIRONMENT` on it, for example `staging`: lowercase letters, digits, `-` and `_`, 40 characters at most, not starting with `langfuse`. Done when: the human confirms the variable is set, or says it is not needed.
 
 ## Out of Scope
 

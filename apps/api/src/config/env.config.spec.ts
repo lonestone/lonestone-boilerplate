@@ -7,7 +7,7 @@ async function loadConfig() {
   return config
 }
 
-describe('config.sentry.environment', () => {
+describe('config.deploymentEnvironment', () => {
   afterEach(() => {
     vi.unstubAllEnvs()
   })
@@ -17,7 +17,7 @@ describe('config.sentry.environment', () => {
 
     const actualConfig = await loadConfig()
 
-    expect(actualConfig.sentry.environment).toBe('test')
+    expect(actualConfig.deploymentEnvironment).toBe('test')
   })
 
   it('uses SENTRY_ENVIRONMENT when it is set', async () => {
@@ -25,6 +25,6 @@ describe('config.sentry.environment', () => {
 
     const actualConfig = await loadConfig()
 
-    expect(actualConfig.sentry.environment).toBe('staging')
+    expect(actualConfig.deploymentEnvironment).toBe('staging')
   })
 })

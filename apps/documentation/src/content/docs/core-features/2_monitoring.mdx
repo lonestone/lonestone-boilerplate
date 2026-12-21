@@ -52,7 +52,7 @@ The Sentry initialization in `instrument.ts` provides several important options:
 ```typescript title="src/instrument.ts"
 Sentry.init({
   dsn: config.sentry.dsn,
-  environment: config.sentry.environment,
+  environment: config.deploymentEnvironment,
   release: config.version,
 
   // 0 disables traces (the default). Set TRACES_SAMPLE_RATE to opt in.
@@ -74,7 +74,7 @@ Sentry.init({
 
 `SENTRY_ENVIRONMENT` names the environment that events are filed under, both in Sentry and in [Langfuse](/lonestone-boilerplate/core-features/4_ai). Without it, the API uses `NODE_ENV`. A pre-production usually runs with `NODE_ENV=production`, so set `SENTRY_ENVIRONMENT=staging` there to keep its events apart from the production ones.
 
-Use lowercase letters, digits, `-` and `_`, 40 characters at most: that is the form Langfuse requires.
+Use lowercase letters, digits, `-` and `_`, 40 characters at most, not starting with `langfuse`: that is the form Langfuse requires.
 
 <Aside type="caution" title="Traces are off by default">
 Sentry error reporting and logs still work with only `SENTRY_DSN`. Distributed traces stay off while `TRACES_SAMPLE_RATE` is `0` (the default).
@@ -224,7 +224,6 @@ Structured logs from Pino are automatically sent to Sentry:
 
    ```env
    SENTRY_DSN=
-   SENTRY_ENVIRONMENT=
    TRACES_SAMPLE_RATE=
    ```
 
@@ -235,13 +234,11 @@ Structured logs from Pino are automatically sent to Sentry:
    ```typescript
    // Remove from configValidationSchema:
    SENTRY_DSN: z.string().optional(),
-   SENTRY_ENVIRONMENT: z.string().optional(),
    TRACES_SAMPLE_RATE: z.coerce.number().min(0).max(1).default(0),
 
    // Remove from config object:
    sentry: {
      dsn: configParsed.data.SENTRY_DSN,
-     environment: configParsed.data.SENTRY_ENVIRONMENT || configParsed.data.NODE_ENV,
      tracesSampleRate: configParsed.data.TRACES_SAMPLE_RATE,
    },
    ```
@@ -251,6 +248,9 @@ Structured logs from Pino are automatically sent to Sentry:
 <Aside type="caution">
   If you're using the AI module with Langfuse, you'll need to update the tracing setup. Langfuse can
   work without Sentry, but you'll need to configure its own TracerProvider. See the [Langfuse
-  documentation](https://langfuse.com/docs) for standalone setup. Langfuse also reads
-  `SENTRY_ENVIRONMENT`: keep that variable and its `config.sentry.environment` entry.
+  documentation](https://langfuse.com/docs) for standalone setup.
+
+`SENTRY_ENVIRONMENT` also names the Langfuse environment, so the steps above keep it. Without
+Langfuse, remove it too, with `config.deploymentEnvironment`.
+
 </Aside>
