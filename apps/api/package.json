@@ -12,7 +12,7 @@
     "start": "node dist/main.js",
     "dev": "nest start --watch",
     "db:migration:init": "npx mikro-orm migration:create --initial",
-    "db:migrate:create": "npx mikro-orm migration:create",
+    "db:migrate:create": "node scripts/warn-stale-branch.mts && npx mikro-orm migration:create",
     "db:migrate:up": "npx mikro-orm migration:up",
     "db:migrate:down": "npx mikro-orm migration:down",
     "db:migrate:fresh": "npx mikro-orm migration:fresh",
