@@ -1,3 +1,4 @@
+import { readRuntimeSetting } from '@/lib/runtime-settings'
 import type { Route } from './+types/root'
 import { getHtmlLang, normalizeLocale } from '@boilerstone/i18n/config'
 import { client } from '@boilerstone/openapi-generator'
@@ -13,7 +14,7 @@ import '@fontsource/source-sans-pro'
 import '@boilerstone/ui/globals.css'
 
 client.setConfig({
-  baseUrl: import.meta.env.VITE_API_URL,
+  baseUrl: readRuntimeSetting('API_URL'),
   credentials: 'include',
 })
 
@@ -48,6 +49,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang={htmlLang}>
       <head>
+        {/* Blocking on purpose: `window.ENV` must exist before the app modules run. */}
+        <script src="/runtime-settings.js" />
         <title>Dashboard</title>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />

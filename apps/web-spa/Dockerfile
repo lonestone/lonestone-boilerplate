@@ -9,8 +9,8 @@ WORKDIR /app
 # Stage 2: Installing deps and building
 FROM base AS builder
 
-ARG VITE_API_URL
-ENV VITE_API_URL=${VITE_API_URL}
+# The settings that change per environment are not build arguments: the container writes them
+# into /runtime-settings.js when it starts, so one image serves every environment.
 
 COPY . .
 RUN pnpm install --frozen-lockfile
@@ -27,9 +27,9 @@ COPY apps/web-spa/nginx.conf /etc/nginx/conf.d/default.conf
 # Copy build files to nginx directory
 COPY --from=builder /app/apps/web-spa/build/client /usr/share/nginx/html
 
-# Runtime injection: replace %VITE_*% placeholders in static assets
-COPY apps/web-spa/docker-entrypoint.sh /docker-entrypoint.d/99-replace-env.sh
-RUN chmod +x /docker-entrypoint.d/99-replace-env.sh
+# Writes the public settings of the environment into /runtime-settings.js at start
+COPY apps/web-spa/docker-entrypoint.sh /docker-entrypoint.d/99-write-runtime-settings.sh
+RUN chmod +x /docker-entrypoint.d/99-write-runtime-settings.sh
 
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]

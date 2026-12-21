@@ -152,6 +152,16 @@ The image for `api` is `ghcr.io/<owner>/<repo>-api:<version>`. Same pattern for 
 
 You can add required reviewers on `production` if a second person must approve the job.
 
+## Public settings of `web-spa`
+
+`web-spa` is served by nginx from one image, and one image serves every environment. The settings that change per environment (today `VITE_API_URL`) are set on the Dokploy app as environment variables, not as build arguments.
+
+When the container starts, it writes them into `/runtime-settings.js`, which sets `window.ENV`. The page loads that file before the app, and the code reads a setting through `readRuntimeSetting` (`apps/web-spa/app/lib/runtime-settings.ts`). Under `pnpm dev` it reads the app's `.env` file instead.
+
+The settings are never written into the built JS files. Those have a hashed name that does not change when a value changes, and nginx serves them for a year. Browsers and CDNs such as Cloudflare keep them. A value written there would never reach a visitor who already has the file. So nginx serves `/runtime-settings.js` with `Cache-Control: no-store`, and `index.html` with `no-cache`, so a new deployment is seen at once.
+
+After you change a setting in Dokploy, redeploy the app: the next page load uses the new value. To add a setting, add its name to `RUNTIME_SETTING_NAMES` in `runtime-settings.ts` and to the list in `apps/web-spa/docker-entrypoint.sh`. The file is public: never list a secret.
+
 ## Changelog and release notes
 
 Two artifacts, two jobs:

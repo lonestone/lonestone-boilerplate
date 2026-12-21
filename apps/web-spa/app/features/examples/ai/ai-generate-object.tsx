@@ -1,3 +1,4 @@
+import { readRuntimeSetting } from '@/lib/runtime-settings'
 import type { AiStreamEvent, GenerateObjectResponse, Recipe } from '@boilerstone/openapi-generator'
 import { aiExampleControllerGenerateObject, createSseClient } from '@boilerstone/openapi-generator'
 import { Badge } from '@boilerstone/ui/components/primitives/badge'
@@ -63,7 +64,7 @@ export function AiGenerateObject() {
     setStreamingState({ text: '', isStreaming: true })
 
     try {
-      const apiUrl = import.meta.env.VITE_API_URL || ''
+      const apiUrl = readRuntimeSetting('API_URL') || ''
       const requestBody = {
         prompt: `Generate a cooking recipe in JSON format with the following structure: { name, description, prepTime, cookTime, servings, difficulty (easy/medium/hard), ingredients (array of {name, quantity}), instructions (array of strings), tips (optional array of strings) }. Request: ${promptText}`,
         model,
