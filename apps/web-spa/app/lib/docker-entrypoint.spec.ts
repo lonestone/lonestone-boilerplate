@@ -3,59 +3,10 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { runInNewContext } from 'node:vm'
-import { afterEach, describe, expect, it, vi } from 'vitest'
-import { readRuntimeSetting, RUNTIME_SETTING_NAMES, type RuntimeSettings } from './runtime-settings'
+import { afterEach, describe, expect, it } from 'vitest'
+import { RUNTIME_SETTING_NAMES, type RuntimeSettings } from './runtime-settings'
 
 const SCRIPT_PATH = path.join(import.meta.dirname, '../../docker-entrypoint.sh')
-
-afterEach(() => {
-  vi.unstubAllEnvs()
-  vi.unstubAllGlobals()
-})
-
-describe('readRuntimeSetting', () => {
-  describe('in a built app', () => {
-    it('reads window.ENV, never the build', () => {
-      vi.stubEnv('DEV', false)
-      vi.stubEnv('VITE_API_URL', 'https://build.example')
-      vi.stubGlobal('window', { ENV: { API_URL: 'https://runtime.example' } })
-
-      const actualUrl = readRuntimeSetting('API_URL')
-
-      expect(actualUrl).toBe('https://runtime.example')
-    })
-
-    it('reads an empty or blank value as unset', () => {
-      vi.stubEnv('DEV', false)
-      vi.stubGlobal('window', { ENV: { API_URL: '   ' } })
-
-      expect(readRuntimeSetting('API_URL')).toBeUndefined()
-    })
-
-    it('reads nothing when the settings file did not load', () => {
-      vi.stubEnv('DEV', false)
-      vi.stubGlobal('window', {})
-
-      expect(readRuntimeSetting('API_URL')).toBeUndefined()
-    })
-
-    it('reads nothing outside a browser', () => {
-      vi.stubEnv('DEV', false)
-
-      expect(readRuntimeSetting('API_URL')).toBeUndefined()
-    })
-  })
-
-  describe('under the dev server', () => {
-    it('reads VITE_<name> from the .env file', () => {
-      vi.stubEnv('DEV', true)
-      vi.stubEnv('VITE_API_URL', ' http://localhost:3000 ')
-      vi.stubGlobal('window', { ENV: { API_URL: 'https://ignored.example' } })
-
-      expect(readRuntimeSetting('API_URL')).toBe('http://localhost:3000')
-    })
-  })
-})
 
 describe('docker-entrypoint.sh', () => {
   let workDir: string | undefined

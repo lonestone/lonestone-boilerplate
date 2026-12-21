@@ -31,7 +31,7 @@ The container used to replace `%VITE_*%` placeholders inside the built JS files.
 3. **Start script** — signal: `sed -i "s|%${var}%|` in `docker-entrypoint.sh`. Replace it with the script from the reference: it writes `/usr/share/nginx/html/runtime-settings.js`. List the same names as `RUNTIME_SETTING_NAMES`. Done when: `RUNTIME_SETTINGS_FILE=/tmp/x.js VITE_API_URL=a sh apps/web-spa/docker-entrypoint.sh` writes a file that sets `window.ENV`.
 4. **Page loads the file** — signal: no `/runtime-settings.js` script in the `<head>` of `apps/web-spa/app/root.tsx`. Add `<script src="/runtime-settings.js" />` before everything else in `<head>`, and `apps/web-spa/public/runtime-settings.js` (`window.ENV = {}`) so `pnpm dev` does not answer 404. Done when: the built `index.html` lists the script before the app modules.
 5. **nginx and Dockerfile** — signal: no `location = /runtime-settings.js` in `nginx.conf`. Add that rule with `Cache-Control "no-store"` and `location = /index.html` with `no-cache`. In the Dockerfile, remove the `ARG`/`ENV` lines for the `VITE_*` settings that change per environment (for example `VITE_API_URL`), and copy the script as `/docker-entrypoint.d/99-write-runtime-settings.sh`. Then remove the same `--build-arg` flags from the project's CI and deploy scripts, and set each variable on the running container (Dokploy environment variables, `docker run -e`): a build argument no longer has any effect. Done when: a built container answers `/runtime-settings.js` with `Cache-Control: no-store` and `/index.html` with `no-cache`.
-6. **Tests** — signal: no `apps/web-spa/app/lib/runtime-settings.spec.ts`. Add vitest to web-spa (`vitest.config.ts`, `test` scripts) and the spec from the reference. Done when: `pnpm --filter <web-spa> test` passes.
+6. **Tests** — signal: no `apps/web-spa/app/lib/docker-entrypoint.spec.ts`. Add vitest to web-spa (`vitest.config.ts`, `test` scripts) and the spec from the reference (it runs the start script and checks the file it writes). Done when: `pnpm --filter <web-spa> test` passes.
 7. **Docs** — signal: `%VITE_` in `apps/web-spa/README.md`. Rewrite its environment variables and Docker sections from the reference, and add the "Public settings of `web-spa`" section to the release reference. Done when: `git grep -n "%VITE_"` returns nothing.
 
 ## Out of Scope
@@ -43,7 +43,7 @@ The container used to replace `%VITE_*%` placeholders inside the built JS files.
 ## Reference Paths
 
 - `apps/web-spa/app/lib/runtime-settings.ts` — **adapt**
-- `apps/web-spa/app/lib/runtime-settings.spec.ts` — **adapt**
+- `apps/web-spa/app/lib/docker-entrypoint.spec.ts` — **adapt**
 - `apps/web-spa/vitest.config.ts` — **copy**
 - `apps/web-spa/docker-entrypoint.sh` — **adapt**
 - `apps/web-spa/public/runtime-settings.js` — **copy**
