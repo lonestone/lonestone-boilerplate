@@ -17,6 +17,7 @@ target="${RUNTIME_SETTINGS_FILE:-/usr/share/nginx/html/runtime-settings.js}"
 {
   printf 'window.ENV = {\n'
   for name in API_URL; do
+    # printenv exits 1 for an unset variable: the value is then empty
     value=$(printenv "VITE_$name" | tr -d '\r\n' | sed 's/[\\"]/\\&/g' || true)
     printf '  "%s": "%s",\n' "$name" "$value"
   done

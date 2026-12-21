@@ -62,13 +62,13 @@ app/
 
 ## Environment Variables
 
-The settings that change per environment are read when the page loads, not built into the JavaScript. The container writes them into `/runtime-settings.js` when it starts, and the code reads them with `readRuntimeSetting` (`app/lib/runtime-settings.ts`). Under `pnpm dev` they come from `.env` (see `.env.example`). Never read one with `import.meta.env` in the code: a built image would not see it.
+The settings that change per environment are read when the page loads, not built into the JavaScript. The container writes them into `/runtime-settings.js` when it starts. Under `pnpm dev` they come from `.env` (see `.env.example`).
 
 | Variable | Description | Required | Default |
 |----------|-------------|----------|---------|
 | `VITE_API_URL` | Backend API URL | Yes | - |
 
-To add a setting, add its name to `RUNTIME_SETTING_NAMES` in `app/lib/runtime-settings.ts` and to the list in `docker-entrypoint.sh`. The file is public: never list a secret.
+Read a setting with `readRuntimeSetting`, never with `import.meta.env`: a built image would not see it. To add one, follow the comments in `app/lib/runtime-settings.ts` and `docker-entrypoint.sh`.
 
 ## Building with Docker
 
@@ -78,4 +78,4 @@ docker build -t lonestone/web-spa -f apps/web-spa/Dockerfile .
 docker run -p 80:80 -e VITE_API_URL=https://api-staging.example.com lonestone/web-spa
 ```
 
-One image serves every environment. nginx serves `/runtime-settings.js` with `Cache-Control: no-store` and `index.html` with `no-cache`, so a changed setting reaches the next page load, even behind a CDN. Why, and the Dokploy setup: the release reference in the documentation app.
+One image serves every environment. Why, and the Dokploy setup: the release reference in the documentation app.

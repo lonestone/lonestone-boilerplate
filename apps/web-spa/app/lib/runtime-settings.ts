@@ -17,19 +17,20 @@ declare global {
 
 /**
  * Reads one public setting. A built app reads `window.ENV`, filled by `/runtime-settings.js`, a
- * file the container writes when it starts and that is never cached. A value written into a hashed
- * asset instead would never reach a visitor who already has that file: those are cached for a year,
- * by browsers and by CDNs. The dev server has no such file: it reads `VITE_<name>` from the app's
- * `.env`. Empty or missing counts as unset.
+ * file nginx never caches. The dev server reads `VITE_<name>` from `.env`. Empty counts as unset.
  */
 export function readRuntimeSetting(name: RuntimeSettingName): string | undefined {
   const raw: unknown = import.meta.env.DEV
     ? import.meta.env[`VITE_${name}`]
-    : typeof window === 'undefined'
-      ? undefined
-      : window.ENV?.[name]
+    : readWindowSetting(name)
   if (typeof raw !== 'string') return undefined
   const text = raw.trim()
 
   return text || undefined
+}
+
+function readWindowSetting(name: RuntimeSettingName): string | undefined {
+  if (typeof window === 'undefined') return undefined
+
+  return window.ENV?.[name]
 }

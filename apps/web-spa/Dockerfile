@@ -9,9 +9,6 @@ WORKDIR /app
 # Stage 2: Installing deps and building
 FROM base AS builder
 
-# The settings that change per environment are not build arguments: the container writes them
-# into /runtime-settings.js when it starts, so one image serves every environment.
-
 COPY . .
 RUN pnpm install --frozen-lockfile
 
