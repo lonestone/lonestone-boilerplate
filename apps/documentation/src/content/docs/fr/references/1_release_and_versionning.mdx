@@ -152,6 +152,16 @@ L'image pour `api` est `ghcr.io/<owner>/<repo>-api:<version>`. Même motif pour 
 
 Vous pouvez ajouter des reviewers requis sur `production` si une seconde personne doit approuver le job.
 
+## Réglages publics de `web-spa`
+
+`web-spa` est servi par nginx depuis une seule image, qui sert tous les environnements. Les réglages qui changent selon l'environnement (aujourd'hui `VITE_API_URL`) se posent sur l'app Dokploy comme variables d'environnement, pas comme arguments de build.
+
+Au démarrage, le conteneur les écrit dans `/runtime-settings.js`, qui pose `window.ENV`. La page charge ce fichier avant l'app, et le code y lit ses réglages. Sous `pnpm dev`, il lit le fichier `.env` de l'app.
+
+Les réglages ne sont jamais écrits dans les fichiers JS construits. Leur nom est haché et ne change pas quand une valeur change, et nginx les sert pendant un an. Les navigateurs et les CDN comme Cloudflare les gardent. Une valeur écrite là n'atteindrait jamais un visiteur qui a déjà le fichier. nginx sert donc `/runtime-settings.js` avec `Cache-Control: no-store`, et `index.html` avec `no-cache`, pour qu'un nouveau déploiement soit vu tout de suite.
+
+Après un changement de réglage dans Dokploy, redéployez l'app : le prochain chargement de page utilise la nouvelle valeur. Le fichier est public : n'y mettez jamais de secret.
+
 ## Changelog et notes de release
 
 Deux artefacts, deux rôles :

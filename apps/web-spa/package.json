@@ -8,7 +8,9 @@
   "scripts": {
     "build": "react-router build",
     "dev": "react-router dev",
-    "typecheck": "react-router typegen && tsc"
+    "typecheck": "react-router typegen && tsc",
+    "test": "vitest run --config=vitest.config.ts",
+    "test:changed": "vitest run --config=vitest.config.ts --changed origin/main"
   },
   "dependencies": {
     "@boilerstone/i18n": "workspace:*",
@@ -42,6 +44,7 @@
     "tailwindcss": "catalog:frontend",
     "typescript": "catalog:build",
     "vite": "catalog:build",
-    "vite-plugin-devtools-json": "^1.1.0"
+    "vite-plugin-devtools-json": "^1.1.0",
+    "vitest": "^4.1.10"
   }
 }
