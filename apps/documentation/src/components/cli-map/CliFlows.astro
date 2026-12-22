@@ -10,35 +10,33 @@ import { fmt } from './render'
 import { content } from './content'
 ---
 
-{
-  FLOW_IDS.map((id) => {
-    const flow = FLOWS[id]
-    const text = content.flows[id]
-    return (
-      <section>
-        <h3 id={`flow-${id}`}>{text.title}</h3>
-        <Code code={flow.command} lang="sh" />
-        {text.note && (
-          <Aside type="caution">
-            <Fragment set:html={fmt(text.note)} />
-            {flow.noteFlow && (
-              <>
-                {' '}
-                <a href={`#flow-${flow.noteFlow}`}>{content.flows[flow.noteFlow].title}</a>
-              </>
-            )}
-          </Aside>
-        )}
-        <Steps>
-          <ol>
-            {text.steps.map(([, step]) => (
-              <li>
-                <Fragment set:html={fmt(step)} />
-              </li>
-            ))}
-          </ol>
-        </Steps>
-      </section>
-    )
-  })
-}
+{FLOW_IDS.map((id) => {
+  const flow = FLOWS[id]
+  const text = content.flows[id]
+  return (
+    <section>
+      <h3 id={`flow-${id}`}>{text.title}</h3>
+      <Code code={flow.command} lang="sh" />
+      {text.note && (
+        <Aside type="caution">
+          <Fragment set:html={fmt(text.note)} />
+          {flow.noteFlow && (
+            <>
+              {' '}
+              <a href={`#flow-${flow.noteFlow}`}>{content.flows[flow.noteFlow].title}</a>
+            </>
+          )}
+        </Aside>
+      )}
+      <Steps>
+        <ol>
+          {text.steps.map(([, step]) => (
+            <li>
+              <Fragment set:html={fmt(step)} />
+            </li>
+          ))}
+        </ol>
+      </Steps>
+    </section>
+  )
+})}

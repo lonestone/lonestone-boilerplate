@@ -19,45 +19,66 @@ const lines = [
 <div class="cm-root not-content" data-cli-map>
   <div class="cm-toolbar">
     <div class="cm-flows" role="radiogroup" aria-label={ui.flowsLabel}>
-      <button type="button" role="radio" aria-checked="true" data-flow="">{ui.overview}</button>
-      {
-        FLOW_IDS.map((id) => (
-          <button type="button" role="radio" aria-checked="false" data-flow={id}>
-            {content.flows[id].title}
-          </button>
-        ))
-      }
+      <button type="button" role="radio" aria-checked="true" data-flow="">
+        {ui.overview}
+      </button>
+      {FLOW_IDS.map((id) => (
+        <button type="button" role="radio" aria-checked="false" data-flow={id}>
+          {content.flows[id].title}
+        </button>
+      ))}
     </div>
-    <label class="cm-toggle"><input type="checkbox" class="cm-dim" /> {ui.dimMaintainer}</label>
+    <label class="cm-toggle">
+      <input type="checkbox" class="cm-dim" /> {ui.dimMaintainer}
+    </label>
   </div>
 
   <ul class="cm-legend" aria-label={ui.legendLabel}>
-    <li><span class="cm-sw cm-sw-key"></span>{ui.legend.key}</li>
-    <li><span class="cm-sw"></span>{ui.legend.cmd}</li>
-    <li><span class="cm-sw cm-sw-file"></span>{ui.legend.file}</li>
-    <li><span class="cm-sw cm-sw-ext"></span>{ui.legend.ext}</li>
-    <li><span class="cm-sw cm-sw-producer"></span>{ui.legend.producer}</li>
-    <li><span class="cm-sw cm-sw-band"></span>{ui.legend.border}</li>
-    <li><span class="cm-sw cm-sw-client"></span>{ui.legend.client}</li>
-    {
-      lines.map((line) => (
-        <li>
-          <svg width="30" height="10" aria-hidden="true">
-            <line
-              x1="2"
-              y1="5"
-              x2="29"
-              y2="5"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-dasharray={line.dash || undefined}
-              stroke-linecap={line.kind === 'read' ? 'round' : undefined}
-            />
-          </svg>
-          {line.label}
-        </li>
-      ))
-    }
+    <li>
+      <span class="cm-sw cm-sw-key"></span>
+      {ui.legend.key}
+    </li>
+    <li>
+      <span class="cm-sw"></span>
+      {ui.legend.cmd}
+    </li>
+    <li>
+      <span class="cm-sw cm-sw-file"></span>
+      {ui.legend.file}
+    </li>
+    <li>
+      <span class="cm-sw cm-sw-ext"></span>
+      {ui.legend.ext}
+    </li>
+    <li>
+      <span class="cm-sw cm-sw-producer"></span>
+      {ui.legend.producer}
+    </li>
+    <li>
+      <span class="cm-sw cm-sw-band"></span>
+      {ui.legend.border}
+    </li>
+    <li>
+      <span class="cm-sw cm-sw-client"></span>
+      {ui.legend.client}
+    </li>
+    {lines.map((line) => (
+      <li>
+        <svg width="30" height="10" aria-hidden="true">
+          <line
+            x1="2"
+            y1="5"
+            x2="29"
+            y2="5"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-dasharray={line.dash || undefined}
+            stroke-linecap={line.kind === 'read' ? 'round' : undefined}
+          />
+        </svg>
+        {line.label}
+      </li>
+    ))}
   </ul>
 
   <div class="cm-work">
@@ -82,7 +103,9 @@ const lines = [
     <aside class="cm-panel" aria-label={ui.panelLabel}>
       <div class="cm-panel-bar">
         <p class="cm-eyebrow cm-panel-label">{ui.cheatSheet}</p>
-        <button type="button" class="cm-collapse" aria-expanded="true">{ui.collapse}</button>
+        <button type="button" class="cm-collapse" aria-expanded="true">
+          {ui.collapse}
+        </button>
       </div>
       <div class="cm-panel-body" aria-live="polite" set:html={renderOverview()} />
     </aside>
@@ -117,7 +140,8 @@ const lines = [
     --cm-zone-client: color-mix(in srgb, var(--sl-color-blue) 6%, transparent);
     --cm-zone-line: color-mix(in srgb, var(--sl-color-white) 18%, transparent);
     --cm-zone-hatch: color-mix(in srgb, var(--sl-color-white) 9%, transparent);
-    --cm-shadow: 0 1px 0 color-mix(in srgb, var(--sl-color-black) 18%, transparent),
+    --cm-shadow:
+      0 1px 0 color-mix(in srgb, var(--sl-color-black) 18%, transparent),
       0 8px 20px -14px color-mix(in srgb, var(--sl-color-black) 70%, transparent);
     --cm-font: var(--sl-font, var(--sl-font-system));
     --cm-mono: var(--sl-font-mono, var(--sl-font-system-mono));
@@ -236,7 +260,8 @@ const lines = [
   .cm-sw-key {
     border-color: var(--cm-ink-2);
     background:
-      linear-gradient(transparent 38%, var(--cm-mark) 38%, var(--cm-mark) 78%, transparent 78%), var(--cm-sheet);
+      linear-gradient(transparent 38%, var(--cm-mark) 38%, var(--cm-mark) 78%, transparent 78%),
+      var(--cm-sheet);
   }
   .cm-sw-file {
     background: var(--cm-paper);
@@ -443,7 +468,12 @@ const lines = [
     border-color: color-mix(in srgb, var(--cm-ink-2) 70%, var(--cm-line));
   }
   .cm-node[data-role='key'] .cm-name span {
-    background: linear-gradient(transparent 52%, var(--cm-mark) 52%, var(--cm-mark) 94%, transparent 94%);
+    background: linear-gradient(
+      transparent 52%,
+      var(--cm-mark) 52%,
+      var(--cm-mark) 94%,
+      transparent 94%
+    );
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
