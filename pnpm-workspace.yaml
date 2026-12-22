@@ -5,11 +5,15 @@ packages:
 strictPeerDependencies: true
 # Several packages still declare typescript@^5; TS 6 is compatible here
 # @sentry/nestjs 10 peers on Nest <=11; Nest 12 support starts at @sentry/nestjs 11
+# @oxc-node/core's WASM binding brings @emnapi 2.0.0 betas; Astro's @napi-rs/wasm-runtime peers on 2.0.0-beta.2 (WASM targets only).
+# The caret range also accepts the next betas and 2.x, so a new beta does not break pnpm install.
 peerDependencyRules:
   allowedVersions:
     typescript: '6'
     '@sentry/nestjs>@nestjs/common': '12'
     '@sentry/nestjs>@nestjs/core': '12'
+    '@napi-rs/wasm-runtime>@emnapi/core': '^2.0.0-beta.3'
+    '@napi-rs/wasm-runtime>@emnapi/runtime': '^2.0.0-beta.3'
 # cookie@1 keeps Express (parse/serialize) and Astro <=7.1.1 (parseCookie) compatible under shamefully-hoist
 overrides:
   cookie: 1.1.1
