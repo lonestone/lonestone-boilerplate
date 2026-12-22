@@ -13,7 +13,7 @@
     "start": "dotenvx run -- node --enable-source-maps dist/main.js",
     "dev": "dotenvx run -- vite-node --watch src/main.ts",
     "db:migration:init": "dotenvx run -- npx mikro-orm migration:create --initial",
-    "db:migrate:create": "dotenvx run -- npx mikro-orm migration:create",
+    "db:migrate:create": "node scripts/warn-stale-branch.mts && dotenvx run -- npx mikro-orm migration:create",
     "db:migrate:up": "dotenvx run -- npx mikro-orm migration:up",
     "db:migrate:down": "dotenvx run -- npx mikro-orm migration:down",
     "db:migrate:fresh": "dotenvx run -- npx mikro-orm migration:fresh",
@@ -24,7 +24,7 @@
     "openapi:export": "dotenvx run -f .env -f .env.example --ignore=MISSING_ENV_FILE --quiet -- vite-node src/openapi-export.ts",
     "auth:generate": "dotenvx run -- auth generate --config src/modules/auth/auth.cli.mts --yes",
     "test": "cross-env NODE_ENV=test vp test run --config=vite.config.ts",
-    "test:changed": "cross-env NODE_ENV=test vp test run --config=vite.config.ts --changed origin/main",
+    "test:changed": "cross-env NODE_ENV=test vp test run --config=vite.config.ts --changed origin/main --reporter=default",
     "test:watch": "cross-env NODE_ENV=test vp test --config=vite.config.ts --watch"
   },
   "dependencies": {

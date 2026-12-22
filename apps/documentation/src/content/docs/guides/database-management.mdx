@@ -80,6 +80,8 @@ With other ORMs, you would need to reset your database to the previous state, bu
 pnpm --filter=api db:migrate:create
 ```
 
+The command warns you when your branch is behind `origin/main`, then generates the migration anyway.
+
 Then, you can run the migration to test it:
 
 ```bash

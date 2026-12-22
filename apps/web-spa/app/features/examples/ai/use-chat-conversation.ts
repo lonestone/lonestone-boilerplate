@@ -1,3 +1,4 @@
+import { readRuntimeSetting } from '@/lib/runtime-settings'
 import type {
   AiCoreMessage,
   aiExampleControllerChat,
@@ -64,7 +65,7 @@ export function useChatConversation(): UseChatConversationResult {
       setAbortController(controller)
 
       try {
-        const apiUrl = import.meta.env.VITE_API_URL || ''
+        const apiUrl = readRuntimeSetting('API_URL') || ''
         const requestBody = {
           messages: [...conversationHistory, { role: 'user' as const, content: messageText }],
           model,
@@ -213,7 +214,7 @@ export function useChatConversation(): UseChatConversationResult {
       setAbortController(controller)
 
       try {
-        const apiUrl = import.meta.env.VITE_API_URL || ''
+        const apiUrl = readRuntimeSetting('API_URL') || ''
         const requestBody = {
           messages: [...conversationHistory, { role: 'user' as const, content: messageText }],
           model,

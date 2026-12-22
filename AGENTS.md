@@ -24,7 +24,7 @@ A rule is written in one place: a file in `apps/documentation/src/content/docs/r
 
 Never write the token `BREAKING-CHANGE:` in a commit message unless you intend to force a major release.
 
-Tests: write API e2e tests (`*.e2e-spec.ts`) for routes, and unit tests only for complex business logic. No unit tests for what routes already cover, no tests for one-off scripts. Read `apps/documentation/src/content/docs/guides/api-testing.mdx` before writing any test. While you work, run `pnpm test:changed`; run `pnpm test` once before you open a pull request or call it ready to merge. Details in the same guide, section "When to run what".
+Tests: write API e2e tests (`*.e2e-spec.ts`) for routes, and unit tests only for complex business logic. No unit tests for what routes already cover, no tests for one-off scripts. Read `apps/documentation/src/content/docs/guides/api-testing.mdx` before writing any test. When and how to run tests: the guide's section "When to run what".
 
 Format with `pnpm fmt` and validate with `pnpm check` (format, lint and types). Never use Prettier.
 

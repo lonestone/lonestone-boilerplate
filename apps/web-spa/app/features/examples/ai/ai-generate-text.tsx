@@ -1,3 +1,4 @@
+import { readRuntimeSetting } from '@/lib/runtime-settings'
 import type { AiStreamEvent, GenerateTextResponse } from '@boilerstone/openapi-generator'
 import { aiExampleControllerGenerateText, createSseClient } from '@boilerstone/openapi-generator'
 import { Badge } from '@boilerstone/ui/components/primitives/badge'
@@ -66,7 +67,7 @@ export function AiGenerateText() {
     setStreamingState({ text: '', isStreaming: true })
 
     try {
-      const apiUrl = import.meta.env.VITE_API_URL || ''
+      const apiUrl = readRuntimeSetting('API_URL') || ''
       const requestBody = {
         prompt: promptText,
         model,

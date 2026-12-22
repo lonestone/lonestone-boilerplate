@@ -62,53 +62,20 @@ app/
 
 ## Environment Variables
 
-### Environment Variables Management in a SPA
-
-In a SPA, environment variables must be defined at build time as they are integrated into the JavaScript bundle. This means you cannot simply change these variables after the build without rebuilding the application.
-
-### Available Environment Variables
+The settings that change per environment are read when the page loads, not built into the JavaScript. The container writes them into `/runtime-settings.js` when it starts. Under `pnpm dev` they come from `.env` (see `.env.example`).
 
 | Variable | Description | Required | Default |
 |----------|-------------|----------|---------|
 | `VITE_API_URL` | Backend API URL | Yes | - |
 
-> **Note**: All environment variables used in the application must start with `VITE_` to be accessible in the client code.
+Read a setting with `readRuntimeSetting`, never with `import.meta.env`: a built image would not see it. To add one, follow the comments in `app/lib/runtime-settings.ts` and `docker-entrypoint.sh`.
 
 ## Building with Docker
 
-### Building the Image
-
 ```bash
 # At the project root
-docker build -t lonestone/web-spa \
-  --build-arg VITE_API_URL=https://api.example.com \
-  -f apps/web-spa/Dockerfile .
+docker build -t lonestone/web-spa -f apps/web-spa/Dockerfile .
+docker run -p 80:80 -e VITE_API_URL=https://api-staging.example.com lonestone/web-spa
 ```
 
-### Running the Container
-
-```bash
-docker run -p 80:80 lonestone/web-spa
-```
-
-### Runtime Variable Replacement
-
-If you need to replace certain environment variables without rebuilding the image, you can use the runtime replacement mechanism:
-
-```bash
-docker run -p 80:80 \
-  -e VITE_API_URL=https://api-staging.example.com \
-  lonestone/web-spa
-```
-
-> **Important**: This mechanism works by searching for placeholders like `%VITE_API_URL%` in JavaScript files and replacing them with the provided values. For this to work, your code must use these placeholders.
-
-Example usage in code:
-
-```typescript
-// Direct usage (will be replaced at runtime)
-const apiUrl = '%VITE_API_URL%'
-
-// Or with a default value
-const apiUrl = '%VITE_API_URL%' || 'https://api.default.com'
-```
+One image serves every environment. Why, and the Dokploy setup: the release reference in the documentation app.

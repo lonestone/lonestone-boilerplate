@@ -8,7 +8,9 @@
   "scripts": {
     "build": "react-router build",
     "dev": "react-router dev",
-    "typegen": "react-router typegen"
+    "typegen": "react-router typegen",
+    "test": "vp test run --config=vitest.config.ts",
+    "test:changed": "vp test run --config=vitest.config.ts --changed origin/main"
   },
   "dependencies": {
     "@boilerstone/i18n": "workspace:*",

@@ -345,3 +345,5 @@ export class PublicController {
 - Mock external dependencies
 - Build test data with the module factories, and pass only the values the test checks. See [Entity factories](/lonestone-boilerplate/guides/factories)
 - Write each test in three parts: arrange (create its own data with the factories), act, assert. Do not share a data set between tests, and do not call a seeder from a test: a shared set hides what each test depends on.
+- Do not create entities in parallel on one entity manager (`Promise.all` over factories). Create them one after the other, or fork an entity manager for each creation.
+- A list read without `orderBy` has no order. In a test, find the item by its id, or sort before you compare.
