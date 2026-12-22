@@ -5,6 +5,13 @@ import { defineConfig } from 'vite-plus'
 
 const apiRoot = import.meta.dirname
 const migrationsDir = resolve(apiRoot, 'src/modules/db/migrations')
+const seedersDir = resolve(apiRoot, 'src/seeders')
+
+/** Every `.ts` file of a folder, as build entries: files loaded by path must exist in dist. */
+const entriesOf = (dir: string): string[] =>
+  readdirSync(dir)
+    .filter((file) => file.endsWith('.ts'))
+    .map((file) => resolve(dir, file))
 
 /** An absolute glob with forward slashes: Vitest matches the triggers with picomatch, even on Windows. */
 const projectGlob = (path: string): string => resolve(apiRoot, path).replaceAll('\\', '/')
@@ -50,13 +57,13 @@ export default defineConfig(({ mode }) => {
       emptyOutDir: true,
       rolldownOptions: {
         // The MikroORM CLI in the image loads dist/modules/db/db.config.js (MIKRO_ORM_CLI_CONFIG)
-        // and finds the migrations in dist/modules/db/migrations: as entries, they keep their exports.
+        // and finds the migrations and seeders by folder (dist/modules/db/migrations, dist/seeders).
+        // Nothing imports them, so only as entries do they reach dist, with their exports.
         input: [
           resolve(apiRoot, 'src/main.ts'),
           resolve(apiRoot, 'src/modules/db/db.config.ts'),
-          ...readdirSync(migrationsDir)
-            .filter((file) => file.endsWith('.ts'))
-            .map((file) => resolve(migrationsDir, file)),
+          ...entriesOf(migrationsDir),
+          ...entriesOf(seedersDir),
         ],
         output: {
           format: 'es',

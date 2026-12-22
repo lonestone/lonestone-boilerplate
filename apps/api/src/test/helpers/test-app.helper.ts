@@ -97,7 +97,6 @@ export async function initializeTestApp(
     const app = moduleFixture.createNestApplication<NestExpressApplication>({
       bodyParser: false,
     })
-    app.set('query parser', 'extended')
 
     app.useGlobalPipes(new StandardSchemaValidationPipe())
     app.useGlobalInterceptors(new StandardSchemaSerializerInterceptor(app.get(Reflector)))

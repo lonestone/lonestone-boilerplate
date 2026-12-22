@@ -109,6 +109,16 @@ search(@Query({ schema: searchQuerySchema }) query: z.infer<typeof searchQuerySc
 - Export types from schemas using `z.infer<typeof schema>`
 - Use `.meta()` to add OpenAPI documentation metadata to schemas
 
+#### Decorators nothing checks
+
+Validation, serialization and the OpenAPI document come from separate decorators. When one is missing, the type check and the build still pass: the mistake shows up in the generated client or at runtime.
+
+- A parameter decorator without `schema` is not validated.
+- Without `@SerializeOptions({ schema })`, the response is neither validated nor stripped, while the OpenAPI document still announces the schema of `@ApiOkResponse` or `@ApiCreatedResponse`. Give both the same schema. When the handler returns an array, give both the item schema and add `isArray: true` to the response decorator: the serializer checks each item on its own.
+- Swagger marks every named `@Query('name')` as required. For an optional one, add `@ApiQuery({ name, required: false })`, or the generated client makes it required. A single object schema taken with `@Query({ schema })` avoids this.
+- A path parameter the method does not read is missing from the document until it gets `@ApiParam`.
+- A multipart route needs `@ApiConsumes('multipart/form-data')`. Without it, the document describes a JSON body and the generated client uploads JSON.
+
 #### Schema Definition Best Practices
 
 **Why use `.meta()`?**
