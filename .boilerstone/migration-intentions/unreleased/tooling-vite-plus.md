@@ -36,7 +36,7 @@ lefthook stays the only hook manager. Vite+ documents only a pre-commit hook, an
 ## Observable Gaps
 
 1. **Vitest 5** — signal: `vitest` below 5 in any `package.json`.
-   Point `vitest` and `@vitest/coverage-v8` at the `build` catalog of the staged `pnpm-workspace.yaml` (the version Vite+ ships). Move `vite-node` to 6. In the API `vite.config.ts`, remove what each inline project repeats from the root config (`plugins`, `resolve.alias`, `globals`, `environment`).
+   Point `vitest` and `@vitest/coverage-v8` at the `build` catalog of the staged `pnpm-workspace.yaml` (the version Vite+ ships). Move `vite-node` to 6. In the API `vite.config.ts`, remove what each inline project repeats from the root config (`oxc`, `plugins`, `resolve.alias`, `globals`, `environment`): Vitest 5 projects inherit the root config.
    Done when: `pnpm test` passes.
 2. **No `baseUrl`** — signal: `"baseUrl"` in any `tsconfig*.json`.
    Remove `baseUrl` and the `ignoreDeprecations` set for it. Keep every alias in `paths`, written relative to its tsconfig (`./src/*`).
