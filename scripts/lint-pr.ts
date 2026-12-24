@@ -163,7 +163,7 @@ function readPullRequest(eventPath: string): PullRequestPayload {
   return event.pull_request
 }
 
-/** The parser options and the project's own rules (`plugins`), in the form `lint` expects. */
+/** Without `plugins`, `lint` throws as soon as the project adds a rule of its own. */
 function getLintOptions(config: QualifiedConfig): LintOptions {
   const { plugins, parserPreset } = config
   const parserOpts = parserPreset?.parserOpts

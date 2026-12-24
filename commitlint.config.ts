@@ -84,9 +84,10 @@ export const WIP_TRAILING_PATTERNS: ReadonlyArray<{ label: string; pattern: RegE
  *       },
  *     },
  *   ],
- *   rules: {
- *     'subject-no-ticket-code': [RuleConfigSeverity.Error, 'always'],
- *   },
+ *
+ * Then add this line to the `rules` below:
+ *
+ *   'subject-no-ticket-code': [RuleConfigSeverity.Error, 'always'],
  */
 const config: UserConfig = {
   extends: ['@commitlint/config-conventional'],

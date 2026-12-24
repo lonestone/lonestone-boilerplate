@@ -18,7 +18,7 @@ The contributor guide also never said that a subject starts with a lowercase let
 
 ## Applies When
 
-- `scripts/lint-pr.ts` exists and calls `lint()` without `plugins`.
+- `scripts/lint-pr.ts` exists and calls `lint()` without `plugins`, or `CONTRIBUTING.md` does not say that a subject starts with a lowercase letter.
 
 ## Do Not Apply When
 
@@ -26,9 +26,9 @@ The contributor guide also never said that a subject starts with a lowercase let
 
 ## Observable Gaps
 
-1. **Local rules** — signal: `rg "plugins" scripts/lint-pr.ts` has no match. Take `getLintOptions` from the reference. Touch no other function. Done when: `pnpm exec tsc -p scripts/tsconfig.json` passes and `rg "plugins" scripts/lint-pr.ts` matches.
-2. **Lowercase subject** — signal: `CONTRIBUTING.md` does not say that the subject starts with a lowercase letter. Add the paragraph from the reference. Done when: the paragraph is there.
-3. **Ticket codes** — signal: the project uses ticket codes, and no rule in `commitlint.config.ts` keeps them out of the subject. Ask the human if they want the rule. If yes, add the example from the comment in the reference `commitlint.config.ts`, with the project's prefix, and the sentence of `CONTRIBUTING.md`. Done when: `pnpm lint:pr` refuses a title that holds a code, or the human said no.
+1. **Local rules** — signal: `rg "plugins" scripts/lint-pr.ts` has no match. Take `getLintOptions` and the `LintOptions` type import from the reference. Touch no other function. Done when: the check with a temporary rule, under Validation, passes.
+2. **Lowercase subject** — signal: `rg "starts with a lowercase letter" CONTRIBUTING.md` has no match. Add the paragraph from the reference. Done when: the command matches.
+3. **Ticket codes** — signal: `git log --format=%s -50` shows ticket codes, and `rg "ticket-code" commitlint.config.ts` has no match. Ask the human if they want the rule. If yes, activate the example from the comment in the reference `commitlint.config.ts`, with the project's prefix, and say in `CONTRIBUTING.md` that codes go in the body. Done when: `pnpm lint:pr` refuses a title that holds a code, or the human said no.
 
 ## Out of Scope
 
@@ -44,7 +44,7 @@ The contributor guide also never said that a subject starts with a lowercase let
 ## Validation
 
 - `pnpm exec tsc -p scripts/tsconfig.json` passes.
-- `pnpm lint:pr --title "fix(api): correct the login" --body-file <file>` is clean for a valid description.
+- With the example rule active, `pnpm lint:pr --body-file <file>` accepts `--title "fix(api): correct the login"` and refuses `--title "fix(api): correct ABC-12"`. Remove the rule afterwards if the project does not want it.
 
 ## Record Result
 

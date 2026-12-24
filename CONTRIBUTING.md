@@ -16,7 +16,7 @@ The subject starts with a lowercase letter: `fix(api): correct …`, not `fix(ap
 
 The subject says what changed. The **body** says why: the approach you took, what you rejected, and the constraint that drove it. Write a body whenever the commit makes a decision.
 
-If your project uses ticket codes, write them in the body, not in the subject. `commitlint.config.ts` has an example rule that enforces it.
+If your project uses ticket codes, write them in the body, not in the subject. A comment in `commitlint.config.ts` shows a rule that enforces it: activate it with your own prefix.
 
 Never write the token `BREAKING-CHANGE:` unless you intend to force a major release. Release tooling matches that token anywhere in the message, even mid-sentence. If you do mean a major, use `type(scope)!: description` in the subject instead.
 
