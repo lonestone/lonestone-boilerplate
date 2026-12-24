@@ -2446,6 +2446,12 @@ describe('project generation', () => {
                     glob: true,
                     jsonpath: '$.version',
                   },
+                  {
+                    type: 'json',
+                    path: 'packages/*/package.json',
+                    glob: true,
+                    jsonpath: '$.version',
+                  },
                 ],
               },
             },
@@ -2521,7 +2527,10 @@ describe('project generation', () => {
         JSON.parse(readFileSync(join(projectPath, 'release-please-config.json'), 'utf-8')).packages[
           '.'
         ]['extra-files'],
-      ).toEqual([{ type: 'json', path: 'apps/*/package.json', glob: true, jsonpath: '$.version' }])
+      ).toEqual([
+        { type: 'json', path: 'apps/*/package.json', glob: true, jsonpath: '$.version' },
+        { type: 'json', path: 'packages/*/package.json', glob: true, jsonpath: '$.version' },
+      ])
       expect(
         Object.keys(JSON.parse(readFileSync(join(projectPath, 'knip.json'), 'utf-8')).workspaces),
       ).toEqual(['apps/api'])

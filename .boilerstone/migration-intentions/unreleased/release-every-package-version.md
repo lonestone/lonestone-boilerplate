@@ -29,8 +29,9 @@ Two globs in the config were preferred to one entry per package: an app added or
 
 ## Observable Gaps
 
-1. **Release config** — signal: `rg "apps/\*/package.json" release-please-config.json` has no match. Add the two `glob` entries of the reference to `extra-files`. Do not copy the `.boilerstone/cli/package.json` entry: only the boilerplate has that package. Done when: both entries are there.
+1. **Release config** — signal: `rg "(apps|packages)/\*/package.json" release-please-config.json` prints fewer than two lines. Add the missing `glob` entries from the reference `release-please-config.json` to `extra-files`. Do not copy the `.boilerstone/cli/package.json` entry: only the boilerplate has that package. Done when: the command prints two lines.
 2. **Current versions** — signal: a `package.json` in `apps/*` or `packages/*` has no `version`, or not the one in `.release-please-manifest.json`. Set it to the manifest version. release-please updates the field, but never adds it. Done when: `grep '"version"' package.json apps/*/package.json packages/*/package.json` prints one line per file, all with the manifest version.
+3. **Release guide** — signal: the project has the release page, and `rg "every app and package" apps/documentation/src/content/docs/references/1_release_and_versionning.mdx` has no match. Add the paragraph from the reference. Done when: the command matches.
 
 ## Out of Scope
 
@@ -45,7 +46,7 @@ Two globs in the config were preferred to one entry per package: an app added or
 ## Validation
 
 - `pnpm install --frozen-lockfile` passes: the lockfile does not change.
-- The next Release PR changes the version in every `package.json`.
+- Later, on the next Release PR: the version changes in every `package.json`.
 
 ## Record Result
 
