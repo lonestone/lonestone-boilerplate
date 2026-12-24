@@ -12,7 +12,11 @@ The scopes are the `SCOPES` array in `commitlint.config.ts`, and the types are t
 
 **WIP commits on your branch only need that format.** Half-steps, typo fixes, and "wip" subjects are fine. They will never land on `main` as commits. We squash. Their messages die with them unless you deliberately promote the _content_ into the pull request description.
 
+The subject starts with a lowercase letter: `fix(api): correct …`, not `fix(api): Correct …`. Commitlint refuses a capital first letter, even on a name such as `API` or `Sentry`: put another word first.
+
 The subject says what changed. The **body** says why: the approach you took, what you rejected, and the constraint that drove it. Write a body whenever the commit makes a decision.
+
+If your project uses ticket codes, write them in the body, not in the subject. `commitlint.config.ts` has an example rule that enforces it.
 
 Never write the token `BREAKING-CHANGE:` unless you intend to force a major release. Release tooling matches that token anywhere in the message, even mid-sentence. If you do mean a major, use `type(scope)!: description` in the subject instead.
 

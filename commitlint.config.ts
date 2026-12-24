@@ -70,6 +70,24 @@ export const WIP_TRAILING_PATTERNS: ReadonlyArray<{ label: string; pattern: RegE
   { label: 'again', pattern: /\s+again$/iu },
 ]
 
+/**
+ * A project can add its own rules with `plugins`. The commit hook and `pnpm lint:pr` both apply them.
+ * Example: keep ticket codes out of the subject, where `ABC` is the prefix of the project's tracker.
+ *
+ *   plugins: [
+ *     {
+ *       rules: {
+ *         'subject-no-ticket-code': ({ subject }) => [
+ *           !/\bABC-\d+\b/u.test(subject ?? ''),
+ *           'a ticket code goes in the body, not in the subject',
+ *         ],
+ *       },
+ *     },
+ *   ],
+ *   rules: {
+ *     'subject-no-ticket-code': [RuleConfigSeverity.Error, 'always'],
+ *   },
+ */
 const config: UserConfig = {
   extends: ['@commitlint/config-conventional'],
   helpUrl: 'See CONTRIBUTING.md. Valid types and scopes live in commitlint.config.ts.',
