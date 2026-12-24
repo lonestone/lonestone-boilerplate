@@ -130,7 +130,7 @@ The same run builds the version images (`X.Y.Z`, `X.Y`, `latest`) in its **Build
 
 If `publish-cli` fails, re-run only that job. It is separate from release-please, so the tag is not touched. The manual fallback from the tagged commit is `pnpm --filter @lonestone/boilerstone-cli publish --access public --no-git-checks`.
 
-The package version is bumped with the boilerplate on the Release PR (`.boilerstone/cli/package.json`, via `extra-files` in `release-please-config.json`).
+The version of the CLI and of every package in `apps/` and `packages/` is bumped with the boilerplate on the Release PR, via `extra-files` in `release-please-config.json`.
 
 ## Selective shipping (D12)
 

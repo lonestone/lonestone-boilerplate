@@ -1,6 +1,6 @@
 {
   "name": "@boilerstone/documentation",
-  "version": "0.0.1",
+  "version": "1.6.0",
   "type": "module",
   "scripts": {
     "generate:index": "node ./scripts/generate-docs-index.mjs",
