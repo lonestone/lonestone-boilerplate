@@ -151,6 +151,43 @@ Structured logs from Pino are automatically sent to Sentry:
   `package.json`.
 </Aside>
 
+# 📏 Rules
+
+Trust the SDK and the settings of the Sentry project. Write as little code as you can.
+
+- **Use the official SDK of the framework.** `@sentry/nestjs` for the API, `@sentry/react-router` for an app in React Router framework mode. Do not wire a generic SDK such as `@sentry/node` by hand.
+- **Keep what the SDK collects by default.** No `beforeSend`, filter or scrubbing code of our own. A filter in code hides the context you need to debug, and has to be maintained in every app.
+- **Mask personal data in the Sentry project, not in the code.** One place covers every app that sends to the project, and a change needs no deployment.
+
+## Mask emails and IP addresses
+
+The API sets `sendDefaultPii: true`, so its events can hold emails and IP addresses. Sentry's default scrubbing removes credit card numbers and fields such as `password` or `token`. It does not remove emails.
+
+Do this in each Sentry project **before** you set its DSN in a deployed environment. The rules only apply to new events: what is already stored stays as it is.
+
+<Steps>
+1. ### Open the settings
+   In Sentry, go to **Project Settings > Processing > Security & Privacy**. To cover every project at once, use **Organization Settings > Security & Privacy**.
+
+2. ### Stop storing IP addresses
+
+   Turn on **Prevent Storing of IP Addresses**. Sentry still works out a location from the address. To drop it too, add the rule `[Remove] [Anything] from [$user.geo.**]` in the next step.
+
+3. ### Mask emails
+
+   Under **Advanced Data Scrubbing**, add three rules with the method **Mask** and the data type **Email Addresses**, one for each source:
+
+   - `**`: the fields Sentry treats as personal data, such as the user, the request and the extra data
+   - `$error.value`: the message of an exception, which `**` does not cover
+   - `$message`: the message of an event, which `**` does not cover either
+
+4. ### Check
+   Send a test error and a test log that hold a fake email, such as `jane@example.com`. Open both in Sentry: the email must be masked. If one still shows, add a rule for the field that holds it.
+
+</Steps>
+
+See Sentry's pages on [server-side scrubbing](https://docs.sentry.io/security-legal-pii/scrubbing/server-side-scrubbing/) and [advanced data scrubbing](https://docs.sentry.io/security-legal-pii/scrubbing/advanced-datascrubbing/). These settings belong to Sentry: with a compatible alternative such as Bugsink, check first what it can mask.
+
 # 🧹 How to remove
 
 <Steps>
