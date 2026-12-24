@@ -89,7 +89,7 @@ Since Sentry is already configured in the boilerplate, you only need to:
 
 <Steps>
 1. ### Set up your Sentry project
-   Create a project in [Sentry](https://sentry.io/) (or your self-hosted instance) and get your DSN.
+   Create a project in [Sentry](https://sentry.io/) (or your self-hosted instance) and get your DSN. Then [mask emails and IP addresses](#mask-emails-and-ip-addresses) in its settings.
 
 2. ### Configure environment variables
 
@@ -155,34 +155,42 @@ Structured logs from Pino are automatically sent to Sentry:
 
 Trust the SDK and the settings of the Sentry project. Write as little code as you can.
 
-- **Use the official SDK of the framework.** `@sentry/nestjs` for the API, `@sentry/react-router` for an app in React Router framework mode. Do not wire a generic SDK such as `@sentry/node` by hand.
-- **Keep what the SDK collects by default.** No `beforeSend`, filter or scrubbing code of our own. A filter in code hides the context you need to debug, and has to be maintained in every app.
+- **Use the official SDK of the framework.** The API uses `@sentry/nestjs`. If you add Sentry to a web app, use `@sentry/react-router`. Do not wire a generic SDK such as `@sentry/node` by hand.
+- **Do not filter in code what the SDK collects.** No `beforeSend` or scrubbing code of our own: it hides the context you need to debug.
 - **Mask personal data in the Sentry project, not in the code.** One place covers every app that sends to the project, and a change needs no deployment.
 
 ## Mask emails and IP addresses
 
-The API sets `sendDefaultPii: true`, so its events can hold emails and IP addresses. Sentry's default scrubbing removes credit card numbers and fields such as `password` or `token`. It does not remove emails.
+The API sets `sendDefaultPii: true`, so its events can hold emails and IP addresses. Sentry's default scrubbing targets credit card numbers and fields such as `password` or `token`. Do not count on it for emails.
 
-Do this in each Sentry project **before** you set its DSN in a deployed environment. The rules only apply to new events: what is already stored stays as it is.
+Do this for each Sentry project **before** you set its DSN in a deployed environment. The rules only apply to new events: what is already stored stays as it is.
 
 <Steps>
 1. ### Open the settings
-   In Sentry, go to **Project Settings > Processing > Security & Privacy**. To cover every project at once, use **Organization Settings > Security & Privacy**.
+   In Sentry, go to **Project Settings > Processing > Security & Privacy**. To cover every project at once, use **Organization Settings > Security & Privacy** instead. Pick one level: the organization settings override those of the project. Leave the default data scrubbing on.
 
 2. ### Stop storing IP addresses
 
-   Turn on **Prevent Storing of IP Addresses**. Sentry still works out a location from the address. To drop it too, add the rule `[Remove] [Anything] from [$user.geo.**]` in the next step.
+   Turn on **Prevent Storing of IP Addresses**. It covers the known fields, such as the address of the user. It does not cover an address written in a text or in a header.
 
-3. ### Mask emails
+3. ### Add the scrubbing rules
 
-   Under **Advanced Data Scrubbing**, add three rules with the method **Mask** and the data type **Email Addresses**, one for each source:
+   Under **Advanced Data Scrubbing**, add these two rules for **each** source below:
 
-   - `**`: the fields Sentry treats as personal data, such as the user, the request and the extra data
-   - `$error.value`: the message of an exception, which `**` does not cover
-   - `$message`: the message of an event, which `**` does not cover either
+   - Method **Mask**, data type **Email Addresses**
+   - Method **Remove**, data type **IP Addresses**
+
+   | Source         | What it covers                                                                    |
+   | -------------- | --------------------------------------------------------------------------------- |
+   | `**`           | The fields Sentry treats as personal data: user, request headers and body, extras |
+   | `$error.value` | The message of an exception, which `**` skips                                     |
+   | `$message`     | The message of an event, which `**` skips                                         |
+   | `$http.url`    | The URL of the request, which `**` skips                                          |
+
+   Sentry also works out a location from the IP address, even when it does not store the address. To drop it, add the rule `[Remove] [Anything] from [$user.geo.**]`.
 
 4. ### Check
-   Send a test error and a test log that hold a fake email, such as `jane@example.com`. Open both in Sentry: the email must be masked. If one still shows, add a rule for the field that holds it.
+   Send a test error and a test log. Put a fake email, such as `jane@example.com`, in the message of both and in the URL of the request. Open them in Sentry: no email must show. If one does, add a rule for the field that holds it. For a log, choose the logs dataset in the rule. If you turned traces on, check a trace too.
 
 </Steps>
 
