@@ -1,5 +1,6 @@
 {
   "name": "@boilerstone/web-spa",
+  "version": "1.6.0",
   "private": true,
   "files": [
     "build"
