@@ -89,7 +89,7 @@ Since Sentry is already configured in the boilerplate, you only need to:
 
 <Steps>
 1. ### Set up your Sentry project
-   Create a project in [Sentry](https://sentry.io/) (or your self-hosted instance) and get your DSN.
+   Create a project in [Sentry](https://sentry.io/) (or your self-hosted instance) and get your DSN. Before you use the DSN, [mask emails and IP addresses](#-rules) in the settings of the project.
 
 2. ### Configure environment variables
 
@@ -150,6 +150,12 @@ Structured logs from Pino are automatically sent to Sentry:
   work correctly with Sentry. The minimum required versions are already configured in the API
   `package.json`.
 </Aside>
+
+# 📏 Rules
+
+- **Use the official SDK of the framework.** The API uses `@sentry/nestjs`. If you add Sentry to a web app, use `@sentry/react-router`.
+- **Do not filter in code what the SDK collects.** No `beforeSend` or scrubbing code of our own: it hides the context you need to debug.
+- **Mask emails and IP addresses in the settings of the Sentry project, before you set its DSN.** The API sends both, and Sentry's default scrubbing is not enough for emails. Sentry explains how: [server-side scrubbing](https://docs.sentry.io/security-legal-pii/scrubbing/server-side-scrubbing/) and [advanced data scrubbing](https://docs.sentry.io/security-legal-pii/scrubbing/advanced-datascrubbing/).
 
 # 🧹 How to remove
 
