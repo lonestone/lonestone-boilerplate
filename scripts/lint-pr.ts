@@ -4,7 +4,7 @@ import process from 'node:process'
 import { parseArgs } from 'node:util'
 import lint from '@commitlint/lint'
 import load from '@commitlint/load'
-import type { QualifiedConfig } from '@commitlint/types'
+import type { LintOptions, QualifiedConfig } from '@commitlint/types'
 import { TYPES, WIP_TRAILING_PATTERNS, WIP_WORDS } from '../commitlint.config.ts'
 
 const TITLE_FIX =
@@ -163,15 +163,14 @@ function readPullRequest(eventPath: string): PullRequestPayload {
   return event.pull_request
 }
 
-function getLintOptions(config: QualifiedConfig): { parserOpts?: object } {
-  const parserOpts = config.parserPreset?.parserOpts
-  if (parserOpts === undefined || parserOpts === null) {
-    return {}
+/** Without `plugins`, `lint` throws as soon as the project adds a rule of its own. */
+function getLintOptions(config: QualifiedConfig): LintOptions {
+  const { plugins, parserPreset } = config
+  const parserOpts = parserPreset?.parserOpts
+  if (typeof parserOpts !== 'object' || parserOpts === null) {
+    return { plugins }
   }
-  if (typeof parserOpts !== 'object') {
-    return {}
-  }
-  return { parserOpts }
+  return { plugins, parserOpts }
 }
 
 async function lintCommitMessage(
