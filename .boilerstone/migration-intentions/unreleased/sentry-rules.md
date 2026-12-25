@@ -8,7 +8,7 @@ classification: migration
 
 ## Goal
 
-Emails and IP addresses are masked by the settings of each Sentry project, and the monitoring page says how.
+Emails and IP addresses are masked by the settings of each Sentry project, and the monitoring page says so.
 
 ## Why
 
@@ -26,7 +26,7 @@ Masking in code (`beforeSend`) was rejected: it has to be written and maintained
 
 ## Observable Gaps
 
-1. **Documented rules** — signal: `rg "Mask emails and IP addresses" apps/documentation/src/content/docs/core-features/2_monitoring.mdx` has no match. Add the "Rules" section from the reference `2_monitoring.mdx`. Done when: the command matches.
+1. **Documented rules** — signal: `rg "Mask emails and IP addresses in the settings" apps/documentation/src/content/docs/core-features/2_monitoring.mdx` has no match. Add the "Rules" section from the reference `2_monitoring.mdx`. Done when: the command matches.
 2. **Link from the general rules** — signal: `rg "Sentry rules" apps/documentation/src/content/docs/references/general.mdx` has no match. Add the link from the reference. Done when: the command matches.
 3. **Scrubbing in code** — signal: `rg "beforeSend|beforeBreadcrumb" apps/*/src apps/*/app` has a match. Report it to the human, with the reference `2_monitoring.mdx`. Remove it only if they agree, and only once the Sentry settings mask the same data. Done when: the human has decided.
 
@@ -42,7 +42,7 @@ Masking in code (`beforeSend`) was rejected: it has to be written and maintained
 
 ## Validation
 
-- Ask the human to follow the "Mask emails and IP addresses" steps for each Sentry project, its check included. The repository cannot show these settings. Do not change Sentry yourself.
+- The human confirms that each Sentry project masks emails and IP addresses, following the Sentry pages linked in the "Rules" section. The repository cannot show these settings. Do not change Sentry yourself.
 
 ## Record Result
 
