@@ -71,7 +71,7 @@ export class LangfuseService {
       ...(output !== undefined && { output }),
       ...(metadata && { metadata }),
       ...(sessionId && { sessionId }),
-      environment: config.env,
+      environment: config.deploymentEnvironment,
     })
   }
 

@@ -84,6 +84,8 @@ export const configValidationSchema = z.object({
 
   // Sentry
   SENTRY_DSN: z.string().optional(),
+  // The environment Sentry and Langfuse file events under. Unset or empty: NODE_ENV.
+  SENTRY_ENVIRONMENT: z.string().optional(),
   TRACES_SAMPLE_RATE: z.coerce.number().min(0).max(1).default(0),
 })
 
@@ -132,6 +134,8 @@ export const config = {
     port: configParsed.data.API_PORT,
   },
   version: getVersion(),
+  // Sent to Sentry and Langfuse, so not under `sentry`.
+  deploymentEnvironment: configParsed.data.SENTRY_ENVIRONMENT || configParsed.data.NODE_ENV,
   betterAuth: {
     secret: configParsed.data.BETTER_AUTH_SECRET,
     trustedOrigins: configParsed.data.TRUSTED_ORIGINS,
