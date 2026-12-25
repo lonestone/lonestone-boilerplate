@@ -6,11 +6,9 @@ import { content } from './content'
 ---
 
 <CardGrid>
-  {
-    content.cards.map((card) => (
-      <Card title={card.title.replaceAll('`', '')}>
-        <Fragment set:html={fmt(card.text)} />
-      </Card>
-    ))
-  }
+  {content.cards.map((card) => (
+    <Card title={card.title.replaceAll('`', '')}>
+      <Fragment set:html={fmt(card.text)} />
+    </Card>
+  ))}
 </CardGrid>

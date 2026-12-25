@@ -10,10 +10,10 @@ import {
   WEB_APP_LABELS,
   WEB_APPS,
   type WebApp,
-} from './apps.js'
-import { BOILERPLATE_REMOTE, CLI_PACKAGE_NAME } from './boilerplate-core.js'
-import { bootstrapProject } from './boilerplate.js'
-import { generateProject, isPublishedCliTemplate, isValidProjectName } from './generate.js'
+} from './apps'
+import { BOILERPLATE_REMOTE, CLI_PACKAGE_NAME } from './boilerplate-core'
+import { bootstrapProject } from './boilerplate'
+import { generateProject, isPublishedCliTemplate, isValidProjectName } from './generate'
 import {
   canReadTty,
   colorize,
@@ -22,7 +22,7 @@ import {
   movePath,
   runFileSync,
   spawnProcessSync,
-} from './utils.js'
+} from './utils'
 
 interface InstallerOptions {
   mode: string

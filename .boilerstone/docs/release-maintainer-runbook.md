@@ -86,8 +86,7 @@ git diff --name-status vPREVIOUS..HEAD
 pnpm boilerplate intentions sync
 pnpm boilerplate intentions lint
 pnpm boilerplate upgrade path --from <previous-version> --to <next-version> --json
-pnpm fmt:check
-pnpm typecheck
+pnpm check
 ```
 
 `intentions sync` regenerates the release README's intentions block — `intentions lint` fails when it's stale. Review the `upgrade path` output: expected intentions present, optional capabilities filtered by domain, informational and no-migration entries absent from the actionable path, no metadata warnings.

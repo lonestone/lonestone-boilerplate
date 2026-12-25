@@ -1,9 +1,6 @@
-import {
-  createFilterQueryStringSchema,
-  createPaginationQuerySchema,
-  createSortingQueryStringSchema,
-  paginatedSchema,
-} from '@lonestone/nzoth/server'
+import { createFilterQuerySchema } from '../../../../common/http/filtering'
+import { createPaginationQuerySchema, paginatedSchema } from '../../../../common/http/pagination'
+import { createSortingQuerySchema } from '../../../../common/http/sorting'
 import { z } from 'zod'
 
 // Schema for creating a comment
@@ -68,13 +65,13 @@ export type CommentsResponse = z.infer<typeof commentsSchema>
 // Sorting and filtering
 export const enabledCommentSortingKey = ['createdAt', 'authorName'] as const
 
-export const commentSortingSchema = createSortingQueryStringSchema(enabledCommentSortingKey)
+export const commentSortingSchema = createSortingQuerySchema(enabledCommentSortingKey)
 
 export type CommentSorting = z.infer<typeof commentSortingSchema>
 
 export const enabledCommentFilteringKeys = ['content'] as const
 
-export const commentFilteringSchema = createFilterQueryStringSchema(enabledCommentFilteringKeys)
+export const commentFilteringSchema = createFilterQuerySchema(enabledCommentFilteringKeys)
 
 export type CommentFiltering = z.infer<typeof commentFilteringSchema>
 

@@ -11,9 +11,8 @@
   },
   "scripts": {
     "dev": "pnpm generate",
-    "export": "pnpm --filter @boilerstone/api openapi:export ../../packages/openapi-generator/tmp/openapi.raw.json",
-    "preprocess": "node ./preprocess/index.js",
-    "generate": "pnpm export && pnpm preprocess && openapi-ts -f ./openapi-ts.config.ts"
+    "export": "pnpm --filter @boilerstone/api openapi:export ../../packages/openapi-generator/tmp/openapi.json",
+    "generate": "pnpm export && openapi-ts -f ./openapi-ts.config.ts"
   },
   "devDependencies": {
     "@hey-api/openapi-ts": "^0.91.1"

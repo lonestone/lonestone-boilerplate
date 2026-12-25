@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { OPTIONAL_PACKAGES, WEB_APPS, type WebApp } from './apps.js'
+import { OPTIONAL_PACKAGES, WEB_APPS, type WebApp } from './apps'
 
 const DEPENDENCY_FIELDS = [
   'dependencies',

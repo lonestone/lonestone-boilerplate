@@ -7,13 +7,12 @@ import {
   statSync,
   writeFileSync,
 } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { join } from 'node:path'
 import process from 'node:process'
-import { fileURLToPath } from 'node:url'
 import Enquirer from 'enquirer'
-import { CLI_PACKAGE_NAME } from './boilerplate-core.js'
-import { hasTemplateScope, isBoilerplateMaintainerCheckout } from './generate.js'
-import { colorize } from './utils.js'
+import { CLI_PACKAGE_NAME } from './boilerplate-core'
+import { hasTemplateScope, isBoilerplateMaintainerCheckout } from './generate'
+import { colorize } from './utils'
 
 interface InputPromptOptions {
   message: string
@@ -41,7 +40,6 @@ interface EnquirerConstructors {
 
 const { Input, Confirm } = Enquirer as unknown as EnquirerConstructors
 
-const __filename = fileURLToPath(import.meta.url)
 const projectRoot = process.cwd()
 
 interface AvailableApps {
@@ -815,11 +813,6 @@ async function main(): Promise<void> {
     console.error(`\n${colorize('❌ Error during setup:', 'red')}`, error)
     process.exit(1)
   }
-}
-
-const isDirectExecution = process.argv[1] ? resolve(process.argv[1]) === __filename : false
-if (isDirectExecution) {
-  main()
 }
 
 export { main as runSetup }

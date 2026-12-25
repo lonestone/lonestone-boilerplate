@@ -9,9 +9,9 @@
   "scripts": {
     "build": "react-router build",
     "dev": "react-router dev",
-    "typecheck": "react-router typegen && tsc",
-    "test": "vitest run --config=vitest.config.ts",
-    "test:changed": "vitest run --config=vitest.config.ts --changed origin/main"
+    "typegen": "react-router typegen",
+    "test": "vp test run --config=vitest.config.ts",
+    "test:changed": "vp test run --config=vitest.config.ts --changed origin/main"
   },
   "dependencies": {
     "@boilerstone/i18n": "workspace:*",
@@ -19,7 +19,6 @@
     "@boilerstone/ui": "workspace:*",
     "@fontsource/source-sans-pro": "^5.3.0",
     "@hookform/resolvers": "catalog:frontend",
-    "@lonestone/nzoth": "^1.2.0",
     "@react-router/node": "catalog:frontend",
     "@react-router/serve": "catalog:frontend",
     "@tanstack/react-query": "catalog:frontend",
@@ -46,6 +45,6 @@
     "typescript": "catalog:build",
     "vite": "catalog:build",
     "vite-plugin-devtools-json": "^1.1.0",
-    "vitest": "^4.1.10"
+    "vite-plus": "catalog:build"
   }
 }

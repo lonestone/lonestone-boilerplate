@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { runInNewContext } from 'node:vm'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vite-plus/test'
 import { RUNTIME_SETTING_NAMES, type RuntimeSettings } from './runtime-settings'
 
 const SCRIPT_PATH = path.join(import.meta.dirname, '../../docker-entrypoint.sh')

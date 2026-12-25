@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vite-plus/test'
 /**
  * E2E Tests for PostController
  *
@@ -11,16 +11,17 @@ import { beforeEach, describe, expect, it } from 'vitest'
  * - Auth guard behavior (401 when unauthenticated)
  */
 import {
-  IStorageProvider,
-  SignedUrl,
+  type IStorageProvider,
+  type SignedUrl,
   STORAGE_PROVIDER,
-  StorageProviderUploadInput,
+  type StorageProviderUploadInput,
 } from '../../../storage/providers/storage-provider.interface'
+import type { EntityManager } from '@mikro-orm/core'
 import { Media } from '../../../media/media.entity'
 import { initializeTestApp } from '../../../../test/helpers/test-app.helper'
-import { createRequest, TestRequest } from '../../../../test/helpers/test-auth.helper'
+import { createRequest, type TestRequest } from '../../../../test/helpers/test-auth.helper'
 import { createUserWithSession } from '../../../../test/helpers/test-user.helpers'
-import { BetterAuthSession } from '../../../auth/auth.config'
+import type { BetterAuthSession } from '../../../auth/auth.config'
 import { Post } from '../posts.entity'
 import { createUserData } from '../../../auth/auth.factory'
 import { PostFactory, PostVersionFactory } from '../posts.factory'
@@ -229,6 +230,72 @@ describe('postController (e2e)', () => {
         title: 'Likeable Post',
         likesCount: 1,
       })
+    })
+  })
+
+  describe('gET /public/posts sort and filter', () => {
+    async function createPublishedPosts(em: EntityManager) {
+      const user = await createUserData(em)
+      const titles = ['Alpha news', 'Beta news', 'Gamma']
+      titles.forEach((title, index) => {
+        const post = new PostFactory(em).makeOne({
+          user,
+          slug: `post-${index}`,
+          createdAt: new Date(2026, 0, index + 1),
+        })
+        new PostVersionFactory(em).makeOne({ post, title })
+        post.publishedAt = new Date()
+      })
+      await em.flush()
+    }
+
+    const titlesOf = (body: { data: { title: string }[] }) => body.data.map((post) => post.title)
+
+    const query = (params: Record<string, unknown>) =>
+      new URLSearchParams(
+        Object.entries(params).map(([key, value]) => [key, JSON.stringify(value)]),
+      ).toString()
+    const titleFilter = [{ property: 'title', rule: 'like', value: 'news' }]
+
+    it('reads `sort` and `filter` as JSON', async (context) => {
+      await createPublishedPosts(context.em)
+
+      // Copied from a request built by the generated client.
+      const ascending = await context.request.get(
+        '/public/posts?sort=%5B%7B%22property%22%3A%22createdAt%22%2C%22direction%22%3A%22asc%22%7D%5D&filter=%5B%7B%22property%22%3A%22title%22%2C%22rule%22%3A%22like%22%2C%22value%22%3A%22news%22%7D%5D',
+      )
+      const descending = await context.request.get(
+        `/public/posts?${query({
+          sort: [
+            { property: 'createdAt', direction: 'desc' },
+            { property: 'publishedAt', direction: 'asc' },
+          ],
+          filter: titleFilter,
+        })}`,
+      )
+
+      expect(ascending.status).toBe(200)
+      expect(titlesOf(ascending.body)).toEqual(['Alpha news', 'Beta news'])
+      expect(descending.status).toBe(200)
+      expect(titlesOf(descending.body)).toEqual(['Beta news', 'Alpha news'])
+    })
+
+    it.for([
+      [
+        'a property the route cannot sort on',
+        query({ sort: [{ property: 'title', direction: 'asc' }] }),
+      ],
+      [
+        'an unknown filter rule',
+        query({ filter: [{ property: 'title', rule: 'contains', value: 'a' }] }),
+      ],
+      ['a filter without its value', query({ filter: [{ property: 'title', rule: 'like' }] })],
+      ['invalid JSON', 'filter=%5B%7B'],
+      ['the former string format', 'filter=title:like:news'],
+    ])('returns 400 for %s', async ([, search], context) => {
+      const response = await context.request.get(`/public/posts?${search}`)
+
+      expect(response.status).toBe(400)
     })
   })
 

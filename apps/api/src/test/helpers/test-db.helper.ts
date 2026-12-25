@@ -5,10 +5,11 @@
 // Each Vitest worker copies that template once, into its own database.
 // Before each e2e test, the worker empties its database, so every test starts from empty tables.
 
-import { MikroORM, type EntityClass } from '@mikro-orm/core'
+import { MikroORM } from '@mikro-orm/core'
 import { ReflectMetadataProvider } from '@mikro-orm/decorators/legacy'
 import { Client } from 'pg'
 import { createTestMikroOrmOptions } from '../../modules/db/db.config'
+import { entities } from '../../modules/db/entities'
 
 export interface TestDbConfig {
   host: string
@@ -34,28 +35,12 @@ const DUPLICATE_DATABASE = '42P04'
  */
 let workerTables: string[] | undefined
 
-function getTestEntities(): EntityClass<unknown>[] {
-  // @ts-expect-error - import.meta is not available in CommonJS BUT DUDE I KNOW WHAT I'M DOING
-  // This file is used by Vitest and we need to use the ESM import.meta.glob to get the entities.
-  const entityModules = import.meta.glob('../../modules/**/*.entity.ts', { eager: true })
-
-  return Array.from(
-    new Set(
-      Object.values(entityModules).flatMap((mod) =>
-        Object.values(mod as object).filter(
-          (val): val is EntityClass<unknown> => typeof val === 'function',
-        ),
-      ),
-    ),
-  )
-}
-
 function createOrmOptions(
   dbConfig: TestDbConfig,
   dbName: string,
 ): ReturnType<typeof createTestMikroOrmOptions> {
   return createTestMikroOrmOptions({
-    entitiesTs: getTestEntities(),
+    entitiesTs: entities,
     allowGlobalContext: true,
     contextName: `context_${dbName}`,
     dbName,

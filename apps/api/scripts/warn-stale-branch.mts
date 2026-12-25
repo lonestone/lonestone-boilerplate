@@ -1,7 +1,7 @@
 // Warns when the branch is behind origin/main, before a migration is generated.
 // It never blocks: it prints a warning and exits with 0.
 //
-// Why: MikroORM compares the entities with `.snapshot.json`. If main moved on
+// Why: MikroORM compares the entities with `snapshot.json`. If main moved on
 // and the branch did not, the new migration also contains changes from other
 // branches, or misses theirs.
 import { execFileSync } from 'node:child_process'

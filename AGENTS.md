@@ -26,6 +26,6 @@ Never write the token `BREAKING-CHANGE:` in a commit message unless you intend t
 
 Tests: write API e2e tests (`*.e2e-spec.ts`) for routes, and unit tests only for complex business logic. No unit tests for what routes already cover, no tests for one-off scripts. Read `apps/documentation/src/content/docs/guides/api-testing.mdx` before writing any test. When and how to run tests: the guide's section "When to run what".
 
-Format with `pnpm fmt` (oxfmt). Never use Prettier.
+Format with `pnpm fmt` and validate with `pnpm check` (format, lint and types). Never use Prettier.
 
 For any git worktree, use `pnpm worktree:create <name>` and `pnpm worktree:remove <name>` from the repo root (`pnpm worktree:create --help` for details). Never run `git worktree add` yourself: the worktree would share its Docker stack and ports with the main checkout.

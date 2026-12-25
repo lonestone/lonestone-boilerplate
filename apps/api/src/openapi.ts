@@ -1,7 +1,8 @@
 import type { INestApplication } from '@nestjs/common'
 import type { OpenAPIObject } from '@nestjs/swagger'
-import { createOpenApiDocument } from '@lonestone/nzoth/server'
-import { DocumentBuilder } from '@nestjs/swagger'
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger'
+import { describeJsonQueryParameters } from './common/http/json-query'
+import { addRegisteredSchemas, standardSchemaConverter } from './common/http/openapi'
 
 export const API_PREFIX = '/api'
 
@@ -18,5 +19,10 @@ export function createApiOpenApiDocument(app: INestApplication): OpenAPIObject {
     .addTag('@lonestone')
     .build()
 
-  return createOpenApiDocument(app, swaggerConfig)
+  const document = SwaggerModule.createDocument(app, swaggerConfig, {
+    standardSchemaConverter,
+  })
+  addRegisteredSchemas(document)
+  describeJsonQueryParameters(document)
+  return document
 }
