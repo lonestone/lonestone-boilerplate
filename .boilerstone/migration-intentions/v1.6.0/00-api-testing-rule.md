@@ -1,6 +1,6 @@
 ---
 id: v1.6.0/api-testing-rule
-domain: docs
+domain: tooling
 classification: migration
 ---
 

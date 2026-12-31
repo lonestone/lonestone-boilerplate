@@ -10,7 +10,7 @@ Use it on the **release-please Release PR** (label `autorelease: pending`). Ever
 - **Previous version**: the latest published boilerplate tag before this release.
 - **Consumer project**: a project generated from this boilerplate and now diverged.
 - **Migration intention**: a markdown file that explains how to adapt a consumer project from a previous release to this one.
-- **Tracked domain**: an area a consumer project follows from the boilerplate. Valid names live in `commitlint.config.ts` — never restate the list here.
+- **Tracked domain**: an area a consumer project follows from the boilerplate. Valid names live in `DEFAULT_TRACKED_DOMAINS` in `.boilerstone/cli/src/tracking-state.ts` — never restate the list here.
 
 ## Rule of thumb
 
@@ -36,9 +36,11 @@ This section is the canon the `boilerstone-intention` skill points to. Write the
 1. Copy [TEMPLATE.md](../migration-intentions/TEMPLATE.md) to `.boilerstone/migration-intentions/unreleased/slug.md`.
 2. No `NN-` prefix. The filename is `slug.md`. The frontmatter `id:` is `unreleased/slug`. Optional `pr:` records the pull request number.
 3. Fill every required section. **Why is required** — that is the decision the release maintainer cannot invent later.
-4. Domain / scope values live in `commitlint.config.ts`. Do not copy the list into the intention.
+4. Domain values live in `DEFAULT_TRACKED_DOMAINS` in `.boilerstone/cli/src/tracking-state.ts`. Do not copy the list into the intention. `intentions lint` refuses any other value.
 5. Keep the intention narrow. One bounded adaptation, not "update tooling".
 6. Each intention must answer: **Goal**, **Why**, **Applies When**, **Do Not Apply When**, **Observable Gaps** (3–6 greppable deltas with a staged reference and a binary "Done when"), **Out of Scope**, **Reference Paths** (`copy` or `adapt` on every path; no lockfiles, no generated artifacts), **Validation**, **Record Result**.
+
+A published intention is read from its release tag, so editing it on `main` reaches no project: to correct one, write a new intention.
 
 Not every PR yields an intention. Refactors and boilerplate-internal CI take the `no-intention` label instead and appear only in the generated changelog.
 

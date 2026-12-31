@@ -18,7 +18,7 @@ Write **one** bounded intention for this PR:
 
 1. Copy `TEMPLATE.md` to `.boilerstone/migration-intentions/unreleased/slug.md`.
 2. No `NN-` prefix. The `id:` is `unreleased/slug`. Optional `pr:` for the pull request number.
-3. Fill every required section from the template, especially **Why**. Domain / scope values live in `commitlint.config.ts` — do not copy the list.
+3. Fill every required section from the template, especially **Why**. Domain values live in `DEFAULT_TRACKED_DOMAINS` in `.boilerstone/cli/src/tracking-state.ts` — do not copy the list.
 4. Keep it narrow. One adaptation, not a whole release.
 
 If this PR does not need a consumer-facing intention (refactor, boilerplate-internal CI), stop and tell the user to apply the `no-intention` label instead.

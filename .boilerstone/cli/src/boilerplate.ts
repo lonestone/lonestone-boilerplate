@@ -38,7 +38,7 @@ import {
   stripProducerOnlyBlocks,
 } from './generate.js'
 import { colorize, isolatedGitEnv, movePath, runFileSync } from './utils.js'
-import { trackingState } from './tracking-state.js'
+import { KNOWN_TRACKED_DOMAINS, trackingState } from './tracking-state.js'
 
 const __filename = fileURLToPath(import.meta.url)
 
@@ -421,18 +421,14 @@ interface IntentionLintIssue {
   issue: string
 }
 
+/** Published and unreleased intentions. */
 function getLocalIntentionMarkdownFiles(): string[] {
-  const intentionsDir = join(boilerplateDir, 'migration-intentions')
-  return listMarkdownFiles(intentionsDir).filter((file) => {
-    if (
-      file.endsWith('README.md') ||
-      file.endsWith('classification.md') ||
-      file.endsWith('TEMPLATE.md')
-    ) {
-      return false
-    }
-    return !isUnreleasedIntentionPath(relative(intentionsDir, file))
-  })
+  return listMarkdownFiles(join(boilerplateDir, 'migration-intentions')).filter(
+    (file) =>
+      !file.endsWith('README.md') &&
+      !file.endsWith('classification.md') &&
+      !file.endsWith('TEMPLATE.md'),
+  )
 }
 
 interface LocalIntentionEntry {
@@ -533,9 +529,27 @@ function renderReleaseReadme(
 function getIntentionLintIssues(): IntentionLintIssue[] {
   const issues: IntentionLintIssue[] = []
 
+  const intentionsDir = join(boilerplateDir, 'migration-intentions')
   for (const file of getLocalIntentionMarkdownFiles()) {
     const content = readFileSync(file, 'utf-8')
     const parsed = parseIntentionMetadataContent(content)
+
+    // `upgrade path` silently drops an untracked domain, so it must fail here,
+    // on unreleased files too: the feature pull request is where to fix it.
+    const domain = parsed.metadata.domain
+    if (domain && !KNOWN_TRACKED_DOMAINS.has(domain)) {
+      const allowed = [...KNOWN_TRACKED_DOMAINS].join(', ')
+      issues.push({
+        file: relative(projectRoot, file),
+        issue: `unknown domain: ${domain} (allowed: ${allowed})`,
+      })
+    }
+
+    // The checks below are for published intentions only.
+    if (isUnreleasedIntentionPath(relative(intentionsDir, file))) {
+      continue
+    }
+
     for (const issue of parsed.issues) {
       issues.push({ file: relative(projectRoot, file), issue })
     }
