@@ -545,7 +545,7 @@ function getIntentionLintIssues(): IntentionLintIssue[] {
       })
     }
 
-    // The other checks expect a published `vX.Y.Z/slug` id.
+    // The checks below are for published intentions only.
     if (isUnreleasedIntentionPath(relative(intentionsDir, file))) {
       continue
     }

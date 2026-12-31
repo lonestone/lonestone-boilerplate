@@ -22,7 +22,7 @@ import {
   PRODUCER_FILES_TO_REMOVE,
   stripBoilerstoneProducerArtifacts,
 } from './generate'
-import { trackingState } from './tracking-state'
+import { KNOWN_TRACKED_DOMAINS, trackingState } from './tracking-state'
 import { isolatedGitEnv, spawnProcessSync } from './utils'
 import {
   archiveGitReference,
@@ -1431,8 +1431,7 @@ describe('boilerplate CLI smoke', () => {
         expect(JSON.parse(result.stdout).issues).toEqual([
           {
             file,
-            issue:
-              'unknown domain: docs (allowed: tooling, api, frontend, ci, docker-env, monitoring, email, auth, storage, ai)',
+            issue: `unknown domain: docs (allowed: ${[...KNOWN_TRACKED_DOMAINS].join(', ')})`,
           },
         ])
       })
