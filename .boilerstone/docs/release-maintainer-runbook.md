@@ -40,6 +40,8 @@ This section is the canon the `boilerstone-intention` skill points to. Write the
 5. Keep the intention narrow. One bounded adaptation, not "update tooling".
 6. Each intention must answer: **Goal**, **Why**, **Applies When**, **Do Not Apply When**, **Observable Gaps** (3–6 greppable deltas with a staged reference and a binary "Done when"), **Out of Scope**, **Reference Paths** (`copy` or `adapt` on every path; no lockfiles, no generated artifacts), **Validation**, **Record Result**.
 
+A published intention is read from its release tag, so editing it on `main` reaches no project: to correct one, write a new intention.
+
 Not every PR yields an intention. Refactors and boilerplate-internal CI take the `no-intention` label instead and appear only in the generated changelog.
 
 ## Drafting the release note (before or on the Release PR)
