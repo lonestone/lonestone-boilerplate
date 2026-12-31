@@ -9,7 +9,7 @@ pr: 255
 
 ## Goal
 
-The project's agent rules say which tests to write: API e2e tests for routes, and unit tests for complex business logic only. They also say which tests not to write: unit tests of what routes already cover, and tests for one-off scripts.
+The project's agent rules say which tests to write (API e2e tests for routes, unit tests for complex business logic only) and which not to write (unit tests of what routes already cover, tests for one-off scripts).
 
 ## Why
 
@@ -19,7 +19,7 @@ The project's agent rules say which tests to write: API e2e tests for routes, an
 
 - The project has the `api` app.
 
-A project that already changed its rules by hand matches too. Check the gaps: when all of them are closed, record the intention as applied and edit nothing.
+A project that already changed its rules by hand matches too. Check the gaps: when all of them are closed, propose to apply it with no edit, then record it as applied.
 
 ## Do Not Apply When
 
@@ -30,12 +30,12 @@ A project that already changed its rules by hand matches too. Check the gaps: wh
 Each `rg` command finds candidates. Judge a gap by what the rules say, whatever their words and headings.
 
 1. **Rules that ask for unit tests by default** — signal: `rg -i "write (unit|acceptance) tests|unit tests? for (each|every|all|services)" AGENTS.md apps/documentation/src/content/docs`.
-   Replace those rules with the ones from the staged `general.mdx` and `backend.mdx`.
+   Replace those rules with the matching ones from the staged reference files.
    Done when: no rule asks for a unit test of every function, service or module.
 
-2. **The rule is not written** — signal: `rg -i "complex .*logic" apps/documentation/src/content/docs` finds no rule that keeps unit tests for complex logic.
+2. **The rule is not written** — signal: `rg -i "complex .*logic" AGENTS.md apps/documentation/src/content/docs` finds no rule that keeps unit tests for complex logic.
    Add the section "The rule: test the routes, and the complex logic" from the staged `api-testing.mdx`, above the project's own sections.
-   Done when: one page of the documentation says what to test and what not to test, as in the Goal.
+   Done when: the project's rules, in `AGENTS.md` or the documentation, say what to test and what not to test, as in the Goal.
 
 3. **Agents are not told** — signal: `rg -i "api-testing|complex .*logic" AGENTS.md` returns nothing.
    Add the line that starts with `Tests:` from the staged `AGENTS.md`.
