@@ -19,7 +19,7 @@ requires:
 ## Metadata
 
 - `id`: stable identifier recorded in `.boilerstone/boilerplate.json` (`unreleased/slug` until promote, then `vX.Y.Z/slug`)
-- `domain`: a tracked domain / commit scope. Valid values live in `commitlint.config.ts` — do not copy the list here
+- `domain`: a tracked domain. Valid values live in `DEFAULT_TRACKED_DOMAINS` in `.boilerstone/cli/src/tracking-state.ts` — do not copy the list here
 - `classification`: `migration` or `breaking-manual` for actionable intentions
 - `requires`: ids of intentions that must be applied or staged first (optional)
 - `pr`: pull request number (optional, useful on unreleased files)

@@ -354,4 +354,4 @@ function write(projectPath: string, state: TrackingState): void {
 
 const trackingState = { create, finish, read, record, write }
 
-export { trackingState, type TrackingState }
+export { KNOWN_TRACKED_DOMAINS, trackingState, type TrackingState }
